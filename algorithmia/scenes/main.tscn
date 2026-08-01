@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmt355sq33sbx"]
+
+[ext_resource type="PackedScene" uid="uid://dggpj27ealybc" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bpbyabolfbhsj" path="res://scenes/terminal.tscn" id="2_0wfyh"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0wfyh"]
+
+[node name="Node2D" type="Node2D" unique_id=1450290793]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=852050903]
+
+[node name="Player" parent="Camera2D" unique_id=1725444446 instance=ExtResource("1_o5qli")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=741492963]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1375501290]
+shape = SubResource("WorldBoundaryShape2D_0wfyh")
+
+[node name="Terminal" parent="." unique_id=666812376 instance=ExtResource("2_0wfyh")]
+position = Vector2(172, -7)
