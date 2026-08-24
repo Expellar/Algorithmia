@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bj5xes7tqc1eb"]
+
+[ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://dggglwryohm5n" path="res://scripts/title_screen.gd" id="1_sa3yf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1a2ex"]
+font = ExtResource("1_fgkus")
+font_size = 32
+
+[node name="TitleScreen" type="Control" unique_id=123475707]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sa3yf")
+
+[node name="TextEdit" type="Label" parent="." unique_id=1133320445]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -189.5
+offset_top = 100.0
+offset_right = 189.5
+offset_bottom = 144.0
+grow_horizontal = 2
+text = "ALGORITHMIA"
+label_settings = SubResource("LabelSettings_1a2ex")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=87734713]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -82.0
+offset_right = 74.5
+offset_bottom = -51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fgkus")
+text = "Start"
+
+[node name="EncyclopediaButton" type="Button" parent="." unique_id=1301909798]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -42.0
+offset_right = 74.5
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fgkus")
+text = "Encyclopedia"
+
+[node name="SettingsButton" type="Button" parent="." unique_id=1419987493]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = -2.0
+offset_right = 74.5
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fgkus")
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="." unique_id=1882111499]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = 38.0
+offset_right = 74.5
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fgkus")
+text = "Exit"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="EncyclopediaButton" to="." method="_on_encyclopedia_button_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

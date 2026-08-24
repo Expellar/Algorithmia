@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://q15ibtyn2upb"]
+
+[ext_resource type="Script" uid="uid://d3pewromj52su" path="res://scripts/levels.gd" id="1_hcnff"]
+[ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="2_hk6qi"]
+
+[sub_resource type="Theme" id="Theme_hk6qi"]
+default_font = ExtResource("2_hk6qi")
+
+[node name="Levels" type="Control" unique_id=1181134470]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme = SubResource("Theme_hk6qi")
+script = ExtResource("1_hcnff")
+
+[node name="MainRow" type="HBoxContainer" parent="." unique_id=437959159]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConceptRow" type="HBoxContainer" parent="MainRow" unique_id=723819403]
+layout_mode = 2
+
+[node name="LevelPanel" type="VBoxContainer" parent="MainRow" unique_id=2091046776]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MainRow/LevelPanel" unique_id=1400218354]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hk6qi")
+
+[node name="LevelList" type="VBoxContainer" parent="MainRow/LevelPanel" unique_id=772578452]
+layout_mode = 2

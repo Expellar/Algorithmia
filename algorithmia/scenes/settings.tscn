@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://exfylwe13mdm"]
+
+[ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="1_5p8wc"]
+[ext_resource type="Script" uid="uid://cmldfdqahnggp" path="res://scripts/settings.gd" id="1_6wm04"]
+[ext_resource type="AudioStream" uid="uid://dsor4lrsrtc43" path="res://assets/music/01. Dearly Beloved.mp3" id="2_r6d6q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wm04"]
+bg_color = Color(0, 0, 0, 0.6901961)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Settings" type="Control" unique_id=1895044318]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6wm04")
+
+[node name="Panel" type="Panel" parent="." unique_id=1224311146]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 37.0
+offset_right = 1076.0
+offset_bottom = 612.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6wm04")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1057506623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 87.00001
+offset_top = 47.000004
+offset_right = 87.0
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.85, 0.85)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=809812818]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1484994694]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("1_5p8wc")
+text = "Back"
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=168345170]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5p8wc")
+theme_override_font_sizes/font_size = 40
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="MasterVolumeLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=772018699]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5p8wc")
+text = "Master Volume"
+
+[node name="MasterRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1011593457]
+layout_mode = 2
+
+[node name="MasterVolume" type="HSlider" parent="MarginContainer/VBoxContainer/MasterRow" unique_id=1728501362]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MasterValue" type="Label" parent="MarginContainer/VBoxContainer/MasterRow" unique_id=1748287575]
+layout_mode = 2
+
+[node name="MusicVolumeLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2025448339]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5p8wc")
+text = "Volume"
+
+[node name="MusicRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1176614543]
+layout_mode = 2
+
+[node name="MusicVolume" type="HSlider" parent="MarginContainer/VBoxContainer/MusicRow" unique_id=1397835216]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="MarginContainer/VBoxContainer/MusicRow" unique_id=2022947894]
+layout_mode = 2
+
+[node name="MuteLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=543572059]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5p8wc")
+text = "Mute"
+
+[node name="Mute" type="CheckBox" parent="MarginContainer/VBoxContainer" unique_id=1777990123]
+layout_mode = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1582972298]
+stream = ExtResource("2_r6d6q")
+autoplay = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MasterRow/MasterVolume" to="." method="_on_master_volume_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/MusicRow/MusicVolume" to="." method="_on_music_volume_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/Mute" to="." method="_on_mute_toggled"]

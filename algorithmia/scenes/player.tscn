@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dggpj27ealybc"]
 
 [ext_resource type="Script" uid="uid://o8bi7vdrqq8i" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="Texture2D" uid="uid://qmyipeu7scdr" path="res://assets/Pink_Monster_Walk_6.png" id="2_g2els"]
-[ext_resource type="Texture2D" uid="uid://phmqhr5b7ksy" path="res://assets/Pink_Monster_Idle_4.png" id="2_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://qmyipeu7scdr" path="res://assets/characters/Pink_Monster_Walk_6.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://phmqhr5b7ksy" path="res://assets/characters/Pink_Monster_Idle_4.png" id="2_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
 atlas = ExtResource("2_qhqgy")
