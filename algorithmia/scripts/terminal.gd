@@ -22,6 +22,6 @@ func _on_body_exited(body: Node) -> void:
 		prompt.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if player_in_range and event.is_action_pressed("interact"):
+	if player_in_range and Input.is_action_just_pressed("interact"):
 		emit_signal("terminal_activated", self)
-		prompt.visible = true
+		prompt.visible = false

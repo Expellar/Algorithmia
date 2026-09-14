@@ -1,17 +1,21 @@
 [gd_scene format=3 uid="uid://bpbyabolfbhsj"]
 
 [ext_resource type="Script" uid="uid://htnf8vgxe2wy" path="res://scripts/terminal.gd" id="1_sy66w"]
+[ext_resource type="Texture2D" uid="uid://cs0jwldulxak2" path="res://assets/tilesets/tile_0148.png" id="2_sy66w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sy66w"]
-size = Vector2(127, 130)
+size = Vector2(33.5, 29)
 
 [node name="Terminal" type="Area2D" unique_id=666812376]
 script = ExtResource("1_sy66w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=641005395]
+texture_filter = 1
+position = Vector2(0, -3)
+scale = Vector2(2, 2)
+texture = ExtResource("2_sy66w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=812062141]
-position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_sy66w")
 
 [node name="InteractPrompt" type="Label" parent="CollisionShape2D" unique_id=87000699]

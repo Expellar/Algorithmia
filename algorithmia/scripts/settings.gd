@@ -29,6 +29,5 @@ func _on_mute_toggled(toggled_on: bool) -> void:
 func _update_label(label: Label, value: float) -> void:
 	label.text = "%d%%" % round(value * 100.0)
 
-
 func _on_back_button_pressed() -> void:
 	queue_free()

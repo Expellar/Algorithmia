@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3pewromj52su" path="res://scripts/levels.gd" id="1_hcnff"]
 [ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="2_hk6qi"]
+[ext_resource type="Texture2D" uid="uid://cnss4i8spmgcd" path="res://assets/visuals/f06e7883-6754-4cb3-8e39-607f1e9909a1.png" id="3_5ekxl"]
 
 [sub_resource type="Theme" id="Theme_hk6qi"]
 default_font = ExtResource("2_hk6qi")
@@ -16,6 +17,12 @@ grow_vertical = 2
 size_flags_horizontal = 0
 theme = SubResource("Theme_hk6qi")
 script = ExtResource("1_hcnff")
+
+[node name="F06e788367544Cb38e39607f1e9909a1" type="Sprite2D" parent="." unique_id=948395068]
+texture_filter = 1
+position = Vector2(575.5, 323.5)
+scale = Vector2(0.68839717, 0.6875664)
+texture = ExtResource("3_5ekxl")
 
 [node name="MainRow" type="HBoxContainer" parent="." unique_id=437959159]
 layout_mode = 1

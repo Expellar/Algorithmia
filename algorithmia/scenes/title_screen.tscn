@@ -2,10 +2,13 @@
 
 [ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="1_fgkus"]
 [ext_resource type="Script" uid="uid://dggglwryohm5n" path="res://scripts/title_screen.gd" id="1_sa3yf"]
+[ext_resource type="Texture2D" uid="uid://cnss4i8spmgcd" path="res://assets/visuals/f06e7883-6754-4cb3-8e39-607f1e9909a1.png" id="2_s4lrb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1a2ex"]
 font = ExtResource("1_fgkus")
 font_size = 32
+shadow_color = Color(0, 0, 0, 0.91764706)
+shadow_offset = Vector2(0.555, 3.385)
 
 [node name="TitleScreen" type="Control" unique_id=123475707]
 layout_mode = 3
@@ -16,7 +19,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_sa3yf")
 
-[node name="TextEdit" type="Label" parent="." unique_id=1133320445]
+[node name="F06e788367544Cb38e39607f1e9909a1" type="Sprite2D" parent="." unique_id=965762915]
+texture_filter = 1
+position = Vector2(575.5, 323.5)
+scale = Vector2(0.68839717, 0.6875664)
+texture = ExtResource("2_s4lrb")
+
+[node name="Title" type="Label" parent="." unique_id=1133320445]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -32,6 +41,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="StartButton" type="Button" parent="." unique_id=87734713]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -48,6 +58,7 @@ theme_override_fonts/font = ExtResource("1_fgkus")
 text = "Start"
 
 [node name="EncyclopediaButton" type="Button" parent="." unique_id=1301909798]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -64,6 +75,7 @@ theme_override_fonts/font = ExtResource("1_fgkus")
 text = "Encyclopedia"
 
 [node name="SettingsButton" type="Button" parent="." unique_id=1419987493]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,6 +92,7 @@ theme_override_fonts/font = ExtResource("1_fgkus")
 text = "Settings"
 
 [node name="ExitButton" type="Button" parent="." unique_id=1882111499]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

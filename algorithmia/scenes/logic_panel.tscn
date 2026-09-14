@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://drcwsn0ejb8a1"]
+
+[ext_resource type="Script" uid="uid://bumjpprwmeqvy" path="res://scripts/logic_panel.gd" id="1_6p38p"]
+[ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="2_bm7rh"]
+
+[sub_resource type="Theme" id="Theme_bm7rh"]
+default_font = ExtResource("2_bm7rh")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bm7rh"]
+bg_color = Color(0.10980392, 0.10980392, 0.10980392, 0.7058824)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="Theme" id="Theme_5d15s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5d15s"]
+font = ExtResource("2_bm7rh")
+
+[node name="LogicPanel" type="Control" unique_id=1036193708]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6p38p")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1234754180]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -140.0
+offset_right = 200.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_bm7rh")
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1427364656]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bm7rh")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1706494969]
+layout_mode = 2
+theme = SubResource("Theme_5d15s")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=807577536]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CodeColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1672328678]
+custom_minimum_size = Vector2(420, 260)
+layout_mode = 2
+alignment = 1
+
+[node name="HeaderLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/CodeColumn" unique_id=1315733409]
+layout_mode = 2
+text = "hihihaha"
+
+[node name="CodeDisplay" type="RichTextLabel" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/CodeColumn" unique_id=1840518989]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "testing
+code will be here
+"
+
+[node name="ChoiceColumn" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1038607502]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="ChoiceLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=472876109]
+layout_mode = 2
+text = "Choices"
+label_settings = SubResource("LabelSettings_5d15s")
+horizontal_alignment = 1
+
+[node name="OptionA" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=335092053]
+layout_mode = 2
+text = "testing"
+
+[node name="OptionB" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=362223102]
+layout_mode = 2
+text = "testing"
+
+[node name="OptionC" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=1552679033]
+layout_mode = 2
+text = "testing"
+
+[node name="RunButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=1552147631]
+layout_mode = 2
+text = "Run"

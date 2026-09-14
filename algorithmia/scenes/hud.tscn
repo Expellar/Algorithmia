@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dy5y5smlhhct6"]
+
+[ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://dhdjylc52kcl5" path="res://scripts/hud.gd" id="2_oo0fn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oo0fn"]
+shadow_size = 5
+shadow_color = Color(0.0885599, 0.0885599, 0.0885599, 0.9137255)
+
+[sub_resource type="Theme" id="Theme_5ysmq"]
+default_font = ExtResource("1_ahhtf")
+
+[node name="Hud" type="CanvasLayer" unique_id=835157948]
+process_mode = 3
+script = ExtResource("2_oo0fn")
+
+[node name="Label" type="Label" parent="." unique_id=187269834]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23.0
+offset_top = 2.0
+offset_right = 23.0
+offset_bottom = 18.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_ahhtf")
+text = "Level"
+label_settings = SubResource("LabelSettings_oo0fn")
+
+[node name="TouchControls" type="Control" parent="." unique_id=1651234414]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_5ysmq")
+
+[node name="Left" type="Button" parent="TouchControls" unique_id=1899717448]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -43.0
+offset_right = 90.0
+grow_vertical = 0
+text = "Left"
+
+[node name="Right" type="Button" parent="TouchControls" unique_id=64915371]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -43.0
+offset_right = 186.0
+grow_vertical = 0
+text = "Right"
+
+[node name="Jump" type="Button" parent="TouchControls" unique_id=399830469]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -43.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Jump"
+
+[node name="Interact" type="Button" parent="TouchControls" unique_id=1399245543]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -90.0
+offset_top = -43.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Interact"
+
+[node name="Pause" type="Button" parent="TouchControls" unique_id=1021682665]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Pause"
+
+[connection signal="button_down" from="TouchControls/Left" to="." method="_on_left_down"]
+[connection signal="button_up" from="TouchControls/Left" to="." method="_on_left_up"]
+[connection signal="button_down" from="TouchControls/Right" to="." method="_on_right_down"]
+[connection signal="button_up" from="TouchControls/Right" to="." method="_on_right_up"]
+[connection signal="button_down" from="TouchControls/Jump" to="." method="_on_jump_down"]
+[connection signal="button_up" from="TouchControls/Jump" to="." method="_on_jump_up"]
+[connection signal="pressed" from="TouchControls/Interact" to="." method="_on_interact_pressed"]
+[connection signal="pressed" from="TouchControls/Pause" to="." method="_on_pause_pressed"]
