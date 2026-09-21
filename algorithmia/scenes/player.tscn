@@ -111,6 +111,10 @@ animations = [{
 radius = 16.0
 height = 42.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 16.0
+height = 42.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1725444446 groups=["player"]]
 script = ExtResource("1_3vyb7")
 
@@ -122,3 +126,9 @@ animation = &"walk"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=42048054]
 position = Vector2(0, -6)
 shape = SubResource("CapsuleShape2D_u8vuu")
+
+[node name="LadderDetector" type="Area2D" parent="." unique_id=427757403]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderDetector" unique_id=57430713]
+position = Vector2(0, -6)
+shape = SubResource("CapsuleShape2D_g2els")

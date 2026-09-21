@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dkxq7ksimmp2j"]
+
+[ext_resource type="Script" uid="uid://blisy8f2lbat4" path="res://scripts/trampoline.gd" id="1_nytqh"]
+[ext_resource type="Texture2D" uid="uid://3cpykwmnv20b" path="res://assets/tilesets/tilemap_packed.png" id="2_1ne3y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gay0"]
+atlas = ExtResource("2_1ne3y")
+region = Rect2(144, 90, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64cc3"]
+atlas = ExtResource("2_1ne3y")
+region = Rect2(126, 90, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oqe70"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gay0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64cc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gay0")
+}],
+"loop": false,
+"name": &"activated",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_62mwn"]
+size = Vector2(6, 12)
+
+[node name="Trampoline" type="Area2D" unique_id=1137291688]
+texture_filter = 1
+script = ExtResource("1_nytqh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1635341838]
+sprite_frames = SubResource("SpriteFrames_oqe70")
+animation = &"activated"
+frame = 2
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=509376952]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_62mwn")

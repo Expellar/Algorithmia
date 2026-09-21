@@ -21,6 +21,7 @@ func _on_body_exited(body: Node) -> void:
 		player_in_range = false
 		prompt.visible = false
 
+@warning_ignore("unused_parameter")
 func _unhandled_input(event: InputEvent) -> void:
 	if player_in_range and Input.is_action_just_pressed("interact"):
 		emit_signal("terminal_activated", self)

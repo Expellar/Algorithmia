@@ -11,7 +11,6 @@ var world_state: bool = true
 func _ready() -> void:
 	terminal.terminal_activated.connect(_on_terminal_activated)
 	logic_panel.choice_run.connect(_on_choice_run)
-	# PLAYER yang masuk target zone = menang, bukan platform
 	target_zone.body_entered.connect(_on_target_reached)
 
 func _on_terminal_activated(_terminal: Node) -> void:

@@ -92,17 +92,8 @@ text = "Choices"
 label_settings = SubResource("LabelSettings_5d15s")
 horizontal_alignment = 1
 
-[node name="OptionA" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=335092053]
+[node name="ChoiceContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=249508066]
 layout_mode = 2
-text = "testing"
-
-[node name="OptionB" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=362223102]
-layout_mode = 2
-text = "testing"
-
-[node name="OptionC" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=1552679033]
-layout_mode = 2
-text = "testing"
 
 [node name="RunButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn" unique_id=1552147631]
 layout_mode = 2

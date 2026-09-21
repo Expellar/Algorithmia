@@ -40,6 +40,7 @@ grow_vertical = 2
 theme = SubResource("Theme_5ysmq")
 
 [node name="Left" type="Button" parent="TouchControls" unique_id=1899717448]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -50,6 +51,7 @@ grow_vertical = 0
 text = "Left"
 
 [node name="Right" type="Button" parent="TouchControls" unique_id=64915371]
+visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -61,6 +63,7 @@ grow_vertical = 0
 text = "Right"
 
 [node name="Jump" type="Button" parent="TouchControls" unique_id=399830469]
+visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -75,6 +78,7 @@ grow_vertical = 0
 text = "Jump"
 
 [node name="Interact" type="Button" parent="TouchControls" unique_id=1399245543]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

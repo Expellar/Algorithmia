@@ -20,22 +20,22 @@ func _on_pause_pressed() -> void:
 	pause_menu.title_pressed.connect(_on_title)
 
 func _on_left_down() -> void:
-	Input.action_press("ui_left")
+	Input.action_press("move_left")
 
 func _on_left_up() -> void:
-	Input.action_release("ui_left")
+	Input.action_release("move_left")
 
 func _on_right_down() -> void:
-	Input.action_press("ui_right")
+	Input.action_press("move_right")
 
 func _on_right_up() -> void:
-	Input.action_release("ui_right")
+	Input.action_release("move_right")
 
 func _on_jump_down() -> void:
-	Input.action_press("ui_accept")
+	Input.action_press("jump")
 
 func _on_jump_up() -> void:
-	Input.action_release("ui_accept")
+	Input.action_release("jump")
 
 func _on_interact_pressed() -> void:
 	var ev := InputEventAction.new()

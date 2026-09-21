@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dujgc3dw5bklp"]
+
+[ext_resource type="Script" uid="uid://d3fm76fq1hod6" path="res://scripts/lever_indicator.gd" id="1_28lur"]
+[ext_resource type="Texture2D" uid="uid://3cpykwmnv20b" path="res://assets/tilesets/tilemap_packed.png" id="2_m3xab"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_806sb"]
+atlas = ExtResource("2_m3xab")
+region = Rect2(72, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4261"]
+atlas = ExtResource("2_m3xab")
+region = Rect2(90, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wylh"]
+atlas = ExtResource("2_m3xab")
+region = Rect2(108, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_taobj"]
+atlas = ExtResource("2_m3xab")
+region = Rect2(108, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa55i"]
+atlas = ExtResource("2_m3xab")
+region = Rect2(90, 54, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqdgs"]
+atlas = ExtResource("2_m3xab")
+region = Rect2(72, 54, 18, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gvnvi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_806sb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4261")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1wylh")
+}],
+"loop": false,
+"name": &"left-to-right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_taobj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xa55i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqdgs")
+}],
+"loop": false,
+"name": &"right-to-left",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hr85"]
+size = Vector2(13, 12)
+
+[node name="LeverController" type="Area2D" unique_id=392714618]
+script = ExtResource("1_28lur")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1989938203]
+sprite_frames = SubResource("SpriteFrames_gvnvi")
+animation = &"right-to-left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215619445]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_4hr85")

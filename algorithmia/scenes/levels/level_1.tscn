@@ -964,7 +964,11 @@ size = Vector2(45, 44)
 font = ExtResource("10_v6ha0")
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxy0u"]
+size = Vector2(1147, 20)
+
 [node name="Level1" type="Node2D" unique_id=34175001]
+texture_filter = 1
 script = ExtResource("1_qxy0u")
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=549945291]
@@ -1014,5 +1018,12 @@ offset_right = 35.0
 offset_bottom = -14.0
 text = "You Won"
 label_settings = SubResource("LabelSettings_go7sj")
+
+[node name="FallZone" type="Area2D" parent="." unique_id=1160273996]
+position = Vector2(528, 723)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallZone" unique_id=442987833]
+position = Vector2(47.5, -49)
+shape = SubResource("RectangleShape2D_qxy0u")
 
 [connection signal="body_entered" from="TargetZone" to="." method="_on_target_reached"]
