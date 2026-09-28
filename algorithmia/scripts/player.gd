@@ -10,6 +10,7 @@ const CLIMB_SPEED = 120.0
 
 var on_ladder: bool = false
 var climbing: bool = false
+var input_enabled: bool = true   # dimatikan saat panel terbuka
 
 func _ready() -> void:
 	ladder_detector.area_entered.connect(_on_ladder_entered)
@@ -24,32 +25,46 @@ func _on_ladder_exited(area: Area2D) -> void:
 		on_ladder = false
 		climbing = false
 
-func _physics_process(delta: float) -> void:
-	# --- climbing ---
-	if on_ladder and Input.is_action_pressed("jump"):
-		climbing = true
+# dipanggil panel lewat call_group saat buka/tutup
+func set_input_enabled(enabled: bool) -> void:
+	input_enabled = enabled
+	if not enabled:
+		velocity.x = 0
+		climbing = false   # hentikan climbing juga saat input dimatikan
 
-	if climbing:
-		velocity.y = -CLIMB_SPEED if Input.is_action_pressed("jump") else 0.0
+func _physics_process(delta: float) -> void:
+	if input_enabled:
+		# --- climbing ---
+		if on_ladder and Input.is_action_pressed("jump"):
+			climbing = true
+
+		if climbing:
+			velocity.y = -CLIMB_SPEED if Input.is_action_pressed("jump") else 0.0
+		else:
+			if not is_on_floor():
+				velocity.y += GRAVITY * delta
+			if Input.is_action_just_pressed("jump") and is_on_floor():
+				velocity.y = JUMP_VELOCITY
+
+		# --- horizontal ---
+		var direction = Input.get_axis("move_left", "move_right")
+		velocity.x = direction * SPEED
+
+		if direction < 0:
+			anim.flip_h = true
+		elif direction > 0:
+			anim.flip_h = false
+
+		# --- animation ---
+		if direction != 0:
+			anim.play("walk")
+		else:
+			anim.play("idle")
 	else:
+		# input dimatikan: hentikan gerak, tapi gravity tetap jalan
+		velocity.x = 0
 		if not is_on_floor():
 			velocity.y += GRAVITY * delta
-		if Input.is_action_just_pressed("jump") and is_on_floor():
-			velocity.y = JUMP_VELOCITY
-
-	# --- horizontal ---
-	var direction = Input.get_axis("move_left", "move_right")
-	velocity.x = direction * SPEED
-
-	if direction < 0:
-		anim.flip_h = true
-	elif direction > 0:
-		anim.flip_h = false
-
-	# --- animation ---
-	if direction != 0:
-		anim.play("walk")
-	else:
 		anim.play("idle")
 
 	move_and_slide()

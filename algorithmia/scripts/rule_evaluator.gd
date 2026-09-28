@@ -54,3 +54,30 @@ static func _eval_lever(condition: String, state_is_right: bool) -> bool:
 			return state_is_right == false     # if lever left true
 		_:
 			return false
+
+# Lvl 4 (loop)
+static func evaluate_level4(times: int, notch_angle: float) -> float:
+	# total rotasi = jumlah pengulangan × sudut per takik
+	return times * notch_angle
+	
+# Lvl 5 — Loop: terjemahkan jumlah putaran jadi total rotasi.
+# Dunia yang menentukan menang (platform di posisi bisa dilewati), bukan evaluator.
+static func evaluate_level5(times: int) -> float:
+	return times * 90.0   # tiap putaran 90 derajat
+	
+# Lvl 6 — While loop combined with energy variable
+# Simulasikan while: mulai dari energi awal, kurangi tiap iterasi sampai
+# kondisi berhenti (energi > batas) tidak lagi benar.
+# Kembalikan JUMLAH iterasi yang terjadi (berapa langkah gear/tali bergerak).
+static func evaluate_level6(energi_awal: int, batas: int, pengurangan: int) -> int:
+	var energi := energi_awal
+	var langkah := 0
+	var max_iterasi := 100   # guard anti-infinite loop
+
+	# ini menjalankan while yang sama seperti yang pemain susun di panel:
+	# while energi > batas: energi -= pengurangan
+	while energi > batas and langkah < max_iterasi:
+		energi -= pengurangan
+		langkah += 1
+
+	return langkah   # controller pakai ini untuk gerakkan gear/tali sekian langkah

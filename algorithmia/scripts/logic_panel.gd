@@ -7,6 +7,7 @@ signal choice_run(choices: Array[String])
 @onready var choice_label: Label = $CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn/ChoiceLabel
 @onready var choice_container: VBoxContainer = $CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn/ChoiceContainer
 @onready var run_button: Button = $CenterContainer/PanelContainer/MarginContainer/HBoxContainer/ChoiceColumn/RunButton
+@onready var back_button: Button = $CenterContainer/PanelContainer/MarginContainer/HBoxContainer/BackButton
 
 var code_template: String = ""
 var blanks: Array = []            
@@ -14,6 +15,7 @@ var blanks: Array = []
 func _ready() -> void:
 	visible = false
 	run_button.pressed.connect(_on_run)
+	back_button.pressed.connect(_on_back)
 
 func setup(template: String, blank_options: Array, title: String = "", prompt: String = "Pilih jawaban:") -> void:
 	code_template = template
@@ -43,9 +45,11 @@ func _build_choice_ui() -> void:
 
 func open() -> void:
 	visible = true
+	get_tree().call_group("player", "set_input_enabled", false)
 
 func close() -> void:
 	visible = false
+	get_tree().call_group("player", "set_input_enabled", true)
 
 func _on_option_chosen(blank_index: int, chosen: String) -> void:
 	blanks[blank_index]["chosen"] = chosen
@@ -84,3 +88,6 @@ func _on_run() -> void:
 		choices.append(blank["chosen"])
 	choice_run.emit(choices)
 	close()
+	
+func _on_back() -> void:
+	close()   

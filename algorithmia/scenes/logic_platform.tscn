@@ -235,6 +235,7 @@ tile_size = Vector2i(18, 18)
 sources/0 = SubResource("TileSetAtlasSource_si4kn")
 
 [node name="LogicPlatform" type="AnimatableBody2D" unique_id=236119189]
+texture_filter = 1
 script = ExtResource("1_poek6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=272562955]

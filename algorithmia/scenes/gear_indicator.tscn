@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bti6rd77un6ku"]
+
+[ext_resource type="Script" uid="uid://dtfn4syg5ce1" path="res://scripts/gear_indicator.gd" id="1_f2432"]
+[ext_resource type="Texture2D" uid="uid://bf1cp8erjpe0u" path="res://assets/tilesets/Gear 8 - Bronze_spritesheet.png" id="1_s8rvk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajadc"]
+atlas = ExtResource("1_s8rvk")
+region = Rect2(0, 0, 51, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpifm"]
+atlas = ExtResource("1_s8rvk")
+region = Rect2(51, 0, 51, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2432"]
+atlas = ExtResource("1_s8rvk")
+region = Rect2(102, 0, 51, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i28yt"]
+atlas = ExtResource("1_s8rvk")
+region = Rect2(153, 0, 51, 51)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8mui0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajadc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cpifm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2432")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i28yt")
+}],
+"loop": true,
+"name": &"Active",
+"speed": 10.0
+}]
+
+[node name="GearIndicator" type="AnimatableBody2D" unique_id=1588835778]
+texture_filter = 1
+sync_to_physics = false
+script = ExtResource("1_f2432")
+
+[node name="Gear" type="AnimatedSprite2D" parent="." unique_id=1279015611]
+sprite_frames = SubResource("SpriteFrames_8mui0")
+animation = &"Active"
