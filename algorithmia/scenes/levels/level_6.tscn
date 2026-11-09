@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bpbyabolfbhsj" path="res://scenes/terminal.tscn" id="8_b6i88"]
 [ext_resource type="PackedScene" uid="uid://dy5y5smlhhct6" path="res://scenes/hud.tscn" id="10_kydov"]
 [ext_resource type="PackedScene" uid="uid://drcwsn0ejb8a1" path="res://scenes/logic_panel.tscn" id="11_uwlxl"]
+[ext_resource type="PackedScene" uid="uid://dl1c0vpg40b3y" path="res://scenes/sensen's guide.tscn" id="13_4wfvb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wfvb"]
 texture = ExtResource("1_g44gb")
@@ -1162,3 +1163,5 @@ shape = SubResource("WorldBoundaryShape2D_uwlxl")
 position = Vector2(1159, 316)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_uwlxl")
+
+[node name="SensenGuide" parent="." unique_id=30897500 instance=ExtResource("13_4wfvb")]

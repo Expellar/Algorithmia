@@ -1,4 +1,6 @@
 extends Node2D
+const DEFEAT_SCENE := preload("res://scenes/defeat_screen.tscn")
+const VICTORY_SCENE := preload("res://scenes/victory_screen.tscn")
 
 @onready var terminal: Area2D = $Terminal
 @onready var logic_panel: Control = $UILayer/LogicPanel
@@ -10,14 +12,16 @@ extends Node2D
 @onready var spike_zone: Area2D = $SpikeZone
 @onready var lever_a: Area2D = $LeverA
 @onready var lever_b: Area2D = $LeverB
+@onready var sensen: Control = $SensenGuide
 
 var state_a: bool = false
 var state_b: bool = false
 
-const DEFEAT_SCENE := preload("res://scenes/defeat_screen.tscn")
 var defeat_screen: CanvasLayer = null
+var victory_screen: CanvasLayer = null
 
 func _ready() -> void:
+	MusicManager.play_level()
 	terminal.terminal_activated.connect(_on_terminal_activated)
 	logic_panel.choice_run.connect(_on_choice_run)
 	target_zone.body_entered.connect(_on_target_reached)
@@ -32,14 +36,27 @@ func _ready() -> void:
 	win_announcement.visible = false
 	if hud.has_method("set_level_name"):
 		hud.set_level_name("Level 3 — If-Else (AND)")
+	_start_sensen_briefing()
+
+func _start_sensen_briefing() -> void:
+	await get_tree().process_frame
+	var dialogue: Array[String] = [
+		"Di level ini kamu butuh mengatur [b]dua lever[/b]. Perhatikan kata [code]and[/code] pada kodenya.",
+		"[code]and[/code] berarti [b]KEDUA[/b] kondisi harus terpenuhi bersamaan. Kalau salah satu lever salah, kode tidak akan berjalan.",
+		"Selain bergerak, platform sekarang bisa diputar memakai [code]platform.rotate()[/code] dengan memasukkan besar derajatnya.",
+		"Atur lever A dan lever B agar sesuai kondisi yang ditampilkan.",
+		"Lalu lengkapi kodenya agar platform [b]berputar[/b] dan [b]bergerak[/b] membentuk jembatan.",
+		"Good luck!",
+	]
+	sensen.start_briefing(dialogue)
 
 func _on_terminal_activated(_terminal: Node) -> void:
 	var opts: Array = [
-		["platform.rotate(-180)", "platform.move_to(500)", "platform.stay()"],
-		["platform.rotate(-180)", "platform.move_to(500)", "platform.stay()"],
+		["platform.rotate(-90)", "platform.move_to(-500)", "platform.stay()"],
+		["platform.rotate(90)", "platform.move_to(500)", "platform.stay()"],
 	]
 	logic_panel.setup(
-		"# Atur kedua lever agar kondisi terpenuhi,\n# lalu lengkapi aksi untuk membuka jembatan.\nif lever_A.is_right and lever_B.is_left:\n    {BLANK_0}\n    {BLANK_1}",
+		"# Atur kedua lever agar kondisi terpenuhi,\n# lalu lengkapi aksi untuk membuka jembatan.\nif lever_A.is_active and lever_B.is_off:\n    {BLANK_0}\n    {BLANK_1}",
 		opts,
 		"level_3_ifelse.py",
 		"Cocokkan lever dan lengkapi aksi:"
@@ -47,17 +64,49 @@ func _on_terminal_activated(_terminal: Node) -> void:
 	logic_panel.open()
 
 func _on_choice_run(choices: Array[String]) -> void:
-	var success := RuleEvaluator.evaluate_level3(choices, state_a, state_b)
-	if success:
-		platform.open_bridge()
-		print("[Level3] benar — jembatan terbuka")
+	print("[Level3] choices: ", choices)
+	var condition_met := state_a and not state_b
+	print("[Level3] condition_met: ", condition_met, " state_a: ", state_a, " state_b: ", state_b)
+	if condition_met:
+		await _run_action(choices[0])
+		await _run_action(choices[1])
+		print("[Level3] actions done")
 	else:
-		print("[Level3] gagal — lever tidak cocok atau aksi salah")
+		print("[Level3] condition NOT met")
+
+func _run_action(action: String) -> void:
+	if action.begins_with("platform.rotate("):
+		var degrees := _extract_number(action)
+		await _rotate_platform(degrees)
+	elif action.begins_with("platform.move_to("):
+		var target := _extract_number(action)
+		await _move_platform(target)
+	# stay() → do nothing
+
+# extract the number inside the parentheses, e.g. "platform.rotate(-90)" -> -90
+func _extract_number(action: String) -> float:
+	var start := action.find("(") + 1
+	var end := action.find(")")
+	var num_str := action.substr(start, end - start)
+	return float(num_str)
+
+func _rotate_platform(degrees: float) -> void:
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(platform, "rotation_degrees", platform.rotation_degrees + degrees, 0.5)
+	await tween.finished
+
+func _move_platform(target_y: float) -> void:
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(platform, "position:y", target_y, 0.5)
+	await tween.finished
 
 func _on_target_reached(body: Node) -> void:
 	if body.is_in_group("player"):
-		win_announcement.visible = true
-		print("[Level3] MENANG")
+		_show_victory()
+		UserConfig.mark_cleared(3)
+		print("[Level3] WIN")
 
 func _on_fall(body: Node) -> void:
 	if body.is_in_group("player") and defeat_screen == null:
@@ -76,10 +125,31 @@ func _show_defeat() -> void:
 	defeat_screen.retry_pressed.connect(_on_retry)
 	defeat_screen.menu_pressed.connect(_on_menu)
 
+func _show_victory() -> void:
+	get_tree().paused = true
+	hud.visible = false
+	victory_screen = VICTORY_SCENE.instantiate()
+	victory_screen.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(victory_screen)
+	victory_screen.next_level_pressed.connect(_on_next_level)
+	victory_screen.level_selection_pressed.connect(_on_level_selection)
+
+func _on_next_level() -> void:
+	SfxManager.play("button_clicked")
+	get_tree().paused = false
+	SceneTransition.change_scene("res://scenes/levels/level_4.tscn")
+
+func _on_level_selection() -> void:
+	SfxManager.play("button_clicked")
+	get_tree().paused = false
+	SceneTransition.change_scene("res://scenes/levels.tscn")
+
 func _on_retry() -> void:
+	SfxManager.play("button_clicked")
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_menu() -> void:
+	SfxManager.play("button_clicked")
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/levels.tscn")
+	SceneTransition.change_scene("res://scenes/levels.tscn")

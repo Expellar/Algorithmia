@@ -7,6 +7,7 @@
 size = Vector2(33.5, 29)
 
 [node name="Terminal" type="Area2D" unique_id=666812376]
+texture_filter = 1
 script = ExtResource("1_sy66w")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=641005395]

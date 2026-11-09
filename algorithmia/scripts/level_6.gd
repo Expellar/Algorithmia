@@ -1,4 +1,6 @@
 extends Node2D
+const DEFEAT_SCENE := preload("res://scenes/defeat_screen.tscn")
+const VICTORY_SCENE := preload("res://scenes/victory_screen.tscn")
 
 @onready var terminal_a: Area2D = $TerminalA
 @onready var terminal_b: Area2D = $TerminalB
@@ -12,15 +14,16 @@ extends Node2D
 @onready var spike_zone: Area2D = $SpikeZone
 @onready var spike_zone_2: Area2D = $SpikeZone2
 @onready var spike_zone_3: Area2D = $SpikeZone3
+@onready var sensen: Control = $SensenGuide
 
-
-const DEFEAT_SCENE := preload("res://scenes/defeat_screen.tscn")
 var defeat_screen: CanvasLayer = null
+var victory_screen: CanvasLayer = null
 
-# lacak terminal mana yang sedang dibuka, biar tahu gear mana yang digerakkan
+# tracking which terminal is being opened
 var active_gear: String = ""   # "A" atau "B"
 
 func _ready() -> void:
+	MusicManager.play_level()
 	terminal_a.terminal_activated.connect(_on_terminal_a)
 	terminal_b.terminal_activated.connect(_on_terminal_b)
 	logic_panel.choice_run.connect(_on_choice_run)
@@ -32,7 +35,21 @@ func _ready() -> void:
 	win_announcement.visible = false
 	if hud.has_method("set_level_name"):
 		hud.set_level_name("Level 6 — While Loop")
+	_start_sensen_briefing()
 
+func _start_sensen_briefing() -> void:
+	await get_tree().process_frame
+	var dialogue: Array[String] = [
+		"Pada level ini kita akan menggunakan jenis loop yang berbeda: [b]while[/b].",
+		"Kalau [code]for[/code] mengulang sejumlah tertentu, [code]while[/code] mengulang [b]selama[/b] kondisinya masih benar dan berhenti saat kondisi tidak lagi benar.",
+		"Tiap gear punya [b]energi[/b]. Lihat kodenya: [code]while gear.energi > 0[/code] berarti gear berputar selama energi masih di atas batas.",
+		"Tiap putaran, energi berkurang: [code]gear.energi = gear.energi - N[/code].",
+		"Kamu atur [b]dua hal[/b]: batas berhenti, dan seberapa banyak energi berkurang tiap putaran.",
+		"Hati-hati — kalau energi tidak pernah mencapai batas, gear berputar [b]selamanya[/b]. Pastikan loop bisa berhenti.",
+		"Ada [b]dua gear[/b], masing-masing dengan terminalnya sendiri. Atur keduanya. Good luck!",
+	]
+	sensen.start_briefing(dialogue)
+	
 func _on_terminal_a(_terminal: Node) -> void:
 	active_gear = "A"
 	_open_panel_for("A")
@@ -43,8 +60,8 @@ func _on_terminal_b(_terminal: Node) -> void:
 
 func _open_panel_for(gear_id: String) -> void:
 	var opts: Array = [
-		["0", "1", "2"],   # BLANK_0: batas berhenti (energi > ?)
-		["1", "2", "3"],   # BLANK_1: pengurangan energi tiap putaran
+		["0", "1", "2"],   # BLANK_0: limit
+		["1", "2", "3"],   # BLANK_1: energy subtraction each rotation
 	]
 	logic_panel.setup(
 		"# Gear %s punya energi 3.\n# while berjalan SELAMA kondisi benar.\n# Atur batas dan pengurangan agar gear berhenti di posisi tepat.\nwhile gear.energi > {BLANK_0}:\n    gear.rotate_step()\n    gear.energi = gear.energi - {BLANK_1}" % gear_id,
@@ -65,7 +82,8 @@ func _on_choice_run(choices: Array[String]) -> void:
 
 func _on_target_reached(body: Node) -> void:
 	if body.is_in_group("player"):
-		win_announcement.visible = true
+		_show_victory()
+		UserConfig.mark_cleared(6)
 		print("[Level6] MENANG")
 
 func _on_spike(body: Node) -> void:
@@ -85,10 +103,31 @@ func _show_defeat() -> void:
 	defeat_screen.retry_pressed.connect(_on_retry)
 	defeat_screen.menu_pressed.connect(_on_menu)
 
-func _on_retry() -> void:
+func _show_victory() -> void:
+	get_tree().paused = true
+	hud.visible = false                   
+	victory_screen = VICTORY_SCENE.instantiate()
+	victory_screen.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(victory_screen)
+	victory_screen.next_level_pressed.connect(_on_next_level)
+	victory_screen.level_selection_pressed.connect(_on_level_selection)
+
+func _on_next_level() -> void:
+	SfxManager.play("button_clicked")
 	get_tree().paused = false
+	SceneTransition.change_scene("res://scenes/levels/level_7.tscn")
+	
+func _on_level_selection() -> void:
+	SfxManager.play("button_clicked")
+	get_tree().paused = false
+	SceneTransition.change_scene("res://scenes/levels.tscn")
+
+func _on_retry() -> void:
+	SfxManager.play("button_clicked")
+	get_tree().paused = false          
 	get_tree().reload_current_scene()
 
 func _on_menu() -> void:
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/levels.tscn")
+	SfxManager.play("button_clicked")
+	get_tree().paused = false          
+	SceneTransition.change_scene("res://scenes/levels.tscn")

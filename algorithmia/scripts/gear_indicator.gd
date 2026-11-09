@@ -15,6 +15,7 @@ signal loop_finished(final_rotation: float)
 
 @onready var energy_icon: AnimatedSprite2D = $EnergyIcon
 @onready var energy_count: Label = $EnergyCount
+@onready var gear_sfx: AudioStreamPlayer = $AudioStreamPlayer
 
 var is_running := false
 var energy_leftover: int   
@@ -52,7 +53,7 @@ func run_while(batas: int, energy_used: int) -> void:
 
 	var energy := strating_energy
 	_update_energy(energy)
-
+	gear_sfx.play()
 	gear.play("Active")
 	var max_iter := 100
 	var iter := 0
@@ -70,6 +71,7 @@ func run_while(batas: int, energy_used: int) -> void:
 		iter += 1
 
 	gear.stop()
+	gear_sfx.stop()
 	gear.frame = 0
 	is_running = false
 
@@ -83,3 +85,11 @@ func _update_energy(nilai: int) -> void:
 		energy_icon.frame = 1        # halved
 	else:
 		energy_icon.frame = 2        # empty
+
+# for level 10
+func rotate_one_step() -> void:
+	var target := rotation_degrees + step_angle
+	var tween := create_tween()
+	tween.tween_property(self, "rotation_degrees", target, step_time)
+	await tween.finished
+	

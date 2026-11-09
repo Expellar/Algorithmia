@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dy5y5smlhhct6" path="res://scenes/hud.tscn" id="8_glw47"]
 [ext_resource type="PackedScene" uid="uid://drcwsn0ejb8a1" path="res://scenes/logic_panel.tscn" id="9_4wsov"]
 [ext_resource type="PackedScene" uid="uid://bpbyabolfbhsj" path="res://scenes/terminal.tscn" id="10_qvnao"]
+[ext_resource type="PackedScene" uid="uid://dl1c0vpg40b3y" path="res://scenes/sensen's guide.tscn" id="13_hsvsk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4wsov"]
 texture = ExtResource("1_06474")
@@ -731,10 +732,12 @@ scale = Vector2(0.25, 0.25)
 [node name="Trampoline" parent="." unique_id=1137291688 instance=ExtResource("6_rej77")]
 position = Vector2(378, 563.00006)
 scale = Vector2(1.75, 1.75)
+bounce_force = 825.0
 
 [node name="Trampoline2" parent="." unique_id=1112604241 instance=ExtResource("6_rej77")]
 position = Vector2(773, 564.00006)
 scale = Vector2(1.75, 1.75)
+bounce_force = 825.0
 
 [node name="Player" parent="." unique_id=1725444446 instance=ExtResource("4_ogj6a")]
 position = Vector2(35, 453)
@@ -794,3 +797,5 @@ shape = SubResource("WorldBoundaryShape2D_qvnao")
 position = Vector2(1159, 316)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_qvnao")
+
+[node name="SensenGuide" parent="." unique_id=30897500 instance=ExtResource("13_hsvsk")]

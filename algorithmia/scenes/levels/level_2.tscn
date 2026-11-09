@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://drcwsn0ejb8a1" path="res://scenes/logic_panel.tscn" id="8_3p04p"]
 [ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="10_qsp8v"]
 [ext_resource type="PackedScene" uid="uid://dujgc3dw5bklp" path="res://scenes/lever_indicator.tscn" id="11_nt80m"]
+[ext_resource type="PackedScene" uid="uid://dl1c0vpg40b3y" path="res://scenes/sensen's guide.tscn" id="12_brxtv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tv7cl"]
 texture = ExtResource("1_ra442")
@@ -1496,3 +1497,5 @@ shape = SubResource("WorldBoundaryShape2D_nt80m")
 position = Vector2(1159, 316)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_nt80m")
+
+[node name="SensenGuide" parent="." unique_id=30897500 instance=ExtResource("12_brxtv")]

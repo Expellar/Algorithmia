@@ -15,6 +15,22 @@ run/main_scene="uid://bj5xes7tqc1eb"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://btnltim33bha1"
+
+[autoload]
+
+UserConfig="*uid://jdyugbrenwjf"
+MusicManager="*uid://2xr7lmg1o1t1"
+SceneTransition="*uid://bahh0oc86rlvn"
+SfxManager="*uid://c0shel2eif87y"
+
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [global_group]
 
 player=""

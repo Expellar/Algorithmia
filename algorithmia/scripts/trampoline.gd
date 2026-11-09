@@ -12,7 +12,10 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("player"):
-		body.velocity.y = -bounce_force
+		SfxManager.play("trampoline")
+		var push_direction := -global_transform.y.normalized()
+		if body.has_method("apply_bounce"):
+			body.apply_bounce(push_direction * bounce_force)
 		anim.play("activated")     
 
 func _on_anim_finished() -> void:

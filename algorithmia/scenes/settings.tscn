@@ -2,7 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="1_5p8wc"]
 [ext_resource type="Script" uid="uid://cmldfdqahnggp" path="res://scripts/settings.gd" id="1_6wm04"]
-[ext_resource type="AudioStream" uid="uid://dsor4lrsrtc43" path="res://assets/music/01. Dearly Beloved.mp3" id="2_r6d6q"]
+
+[sub_resource type="Theme" id="Theme_6wm04"]
+default_font = ExtResource("1_5p8wc")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wm04"]
 bg_color = Color(0, 0, 0, 0.6901961)
@@ -16,12 +18,14 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
 [node name="Settings" type="Control" unique_id=1895044318]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_6wm04")
 script = ExtResource("1_6wm04")
 
 [node name="Panel" type="Panel" parent="." unique_id=1224311146]
@@ -97,6 +101,24 @@ value = 1.0
 [node name="MusicValue" type="Label" parent="MarginContainer/VBoxContainer/MusicRow" unique_id=2022947894]
 layout_mode = 2
 
+[node name="SFXVolumeLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=670787840]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_5p8wc")
+text = "SFX Volume"
+
+[node name="SFXRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2120540558]
+layout_mode = 2
+
+[node name="SFXVolume" type="HSlider" parent="MarginContainer/VBoxContainer/SFXRow" unique_id=1406064289]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFXValue" type="Label" parent="MarginContainer/VBoxContainer/SFXRow" unique_id=737679894]
+layout_mode = 2
+
 [node name="MuteLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=543572059]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_5p8wc")
@@ -105,11 +127,21 @@ text = "Mute"
 [node name="Mute" type="CheckBox" parent="MarginContainer/VBoxContainer" unique_id=1777990123]
 layout_mode = 2
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1582972298]
-stream = ExtResource("2_r6d6q")
-autoplay = true
+[node name="Resolution" type="Label" parent="MarginContainer/VBoxContainer" unique_id=586107926]
+layout_mode = 2
+text = "Resolution"
+
+[node name="ResolutionOption" type="OptionButton" parent="MarginContainer/VBoxContainer" unique_id=1644928385]
+layout_mode = 2
+
+[node name="ApplyButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1719775658]
+layout_mode = 2
+text = "Apply"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MasterRow/MasterVolume" to="." method="_on_master_volume_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/MusicRow/MusicVolume" to="." method="_on_music_volume_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/SFXRow/SFXVolume" to="." method="_on_sfx_volume_value_changed"]
 [connection signal="toggled" from="MarginContainer/VBoxContainer/Mute" to="." method="_on_mute_toggled"]
+[connection signal="item_selected" from="MarginContainer/VBoxContainer/ResolutionOption" to="." method="_on_resolution_selected"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ApplyButton" to="." method="_on_apply_button_pressed"]

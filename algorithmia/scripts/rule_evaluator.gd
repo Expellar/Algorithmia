@@ -66,18 +66,42 @@ static func evaluate_level5(times: int) -> float:
 	return times * 90.0   # tiap putaran 90 derajat
 	
 # Lvl 6 — While loop combined with energy variable
-# Simulasikan while: mulai dari energi awal, kurangi tiap iterasi sampai
-# kondisi berhenti (energi > batas) tidak lagi benar.
+# Simulasikan while: mulai dari energy awal, kurangi tiap iterasi sampai
+# kondisi berhenti (energy > batas) tidak lagi benar.
 # Kembalikan JUMLAH iterasi yang terjadi (berapa langkah gear/tali bergerak).
-static func evaluate_level6(energi_awal: int, batas: int, pengurangan: int) -> int:
-	var energi := energi_awal
+static func evaluate_level6(energy_awal: int, batas: int, pengurangan: int) -> int:
+	var energy := energy_awal
 	var langkah := 0
 	var max_iterasi := 100   # guard anti-infinite loop
 
 	# ini menjalankan while yang sama seperti yang pemain susun di panel:
-	# while energi > batas: energi -= pengurangan
-	while energi > batas and langkah < max_iterasi:
-		energi -= pengurangan
+	# while energy > batas: energy -= pengurangan
+	while energy > batas and langkah < max_iterasi:
+		energy -= pengurangan
 		langkah += 1
 
 	return langkah   # controller pakai ini untuk gerakkan gear/tali sekian langkah
+	
+# LEVEL 7 — Function: terjemahkan tiap pilihan jadi kode aksi.
+# Bukan menilai benar/salah — dunia yang menunjukkan akibatnya.
+# Mengembalikan array kode aksi yang controller jalankan.
+
+static func evaluate_level7(choices: Array) -> Array:
+	var actions: Array = []
+	match choices[0]:
+		"danger = False": actions.append("disable_danger")
+		"danger = True": actions.append("enable_danger")
+		"danger = 100": actions.append("invalid")   # 100 is not a boolean
+		_: actions.append("invalid")
+	match choices[1]:
+		"change.tile(\"snowman\")": actions.append("tile_snowman")
+		"change.tile(\"platform \")": actions.append("tile_platform")
+		"remove_platform()": actions.append("remove_platform")
+		_: actions.append("invalid")
+	return actions
+	
+# LEVEL 9 — Function with parameters: translate chosen values into movement.
+static func evaluate_level9(value_1: int, value_2: int) -> Vector2i:
+	# value_1 dan value_2 adalah nilai parameter yang dipilih pemain
+	# controller yang menentukan mana horizontal/vertical sesuai urutan platform
+	return Vector2i(value_1, value_2)

@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="8_pimnq"]
 [ext_resource type="PackedScene" uid="uid://dy5y5smlhhct6" path="res://scenes/hud.tscn" id="11_n6eey"]
 [ext_resource type="PackedScene" uid="uid://dkxq7ksimmp2j" path="res://scenes/trampoline.tscn" id="12_qi5uv"]
+[ext_resource type="PackedScene" uid="uid://dl1c0vpg40b3y" path="res://scenes/sensen's guide.tscn" id="13_f6egh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qi5uv"]
 texture = ExtResource("1_0ljxa")
@@ -896,7 +897,7 @@ tile_map_data = PackedByteArray("AAAYAA8AAQAIAAMAAAAZAA8AAQAIAAMAAAAaAA8AAQAIAAM
 tile_set = SubResource("TileSet_fmg3e")
 
 [node name="Player" parent="." unique_id=1725444446 instance=ExtResource("6_ugcn1")]
-position = Vector2(35, 453)
+position = Vector2(49, 448)
 
 [node name="LadderZone" type="Area2D" parent="." unique_id=191407987 groups=["ladder"]]
 position = Vector2(414, 310)
@@ -1001,3 +1002,5 @@ shape = SubResource("WorldBoundaryShape2D_qi5uv")
 position = Vector2(1159, 316)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_qi5uv")
+
+[node name="SensenGuide" parent="." unique_id=30897500 instance=ExtResource("13_f6egh")]

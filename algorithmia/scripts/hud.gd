@@ -44,19 +44,23 @@ func _on_interact_pressed() -> void:
 	Input.parse_input_event(ev)
 
 func _on_resume() -> void:
+	SfxManager.play("button_clicked")
 	get_tree().paused = false
 	pause_menu.queue_free()
 	pause_menu = null
 
 func _on_restart() -> void:
+	SfxManager.play("button_clicked")
 	get_tree().paused = false           
 	get_tree().reload_current_scene()
 
 func _on_title() -> void:
+	SfxManager.play("button_clicked")
 	get_tree().paused = false           
 	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 
 func _on_settings() -> void:
+	SfxManager.play("button_clicked")
 	var s := SETTINGS_SCENE.instantiate()
 	s.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(s)

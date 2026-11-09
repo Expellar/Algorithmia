@@ -4,19 +4,39 @@
 [ext_resource type="Script" uid="uid://dggglwryohm5n" path="res://scripts/title_screen.gd" id="1_sa3yf"]
 [ext_resource type="Texture2D" uid="uid://cnss4i8spmgcd" path="res://assets/visuals/f06e7883-6754-4cb3-8e39-607f1e9909a1.png" id="2_s4lrb"]
 
+[sub_resource type="Theme" id="Theme_s4lrb"]
+default_font = ExtResource("1_fgkus")
+
 [sub_resource type="LabelSettings" id="LabelSettings_1a2ex"]
 font = ExtResource("1_fgkus")
 font_size = 32
 shadow_color = Color(0, 0, 0, 0.91764706)
 shadow_offset = Vector2(0.555, 3.385)
 
+[sub_resource type="LabelSettings" id="LabelSettings_s4lrb"]
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mgrm8"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 0.5882353)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [node name="TitleScreen" type="Control" unique_id=123475707]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_s4lrb")
 script = ExtResource("1_sa3yf")
 
 [node name="F06e788367544Cb38e39607f1e9909a1" type="Sprite2D" parent="." unique_id=965762915]
@@ -74,7 +94,7 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_fgkus")
 text = "Encyclopedia"
 
-[node name="SettingsButton" type="Button" parent="." unique_id=1419987493]
+[node name="HowToPlayButton" type="Button" parent="." unique_id=1019661423]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -89,9 +109,9 @@ offset_bottom = 29.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_fgkus")
-text = "Settings"
+text = "How to Play"
 
-[node name="ExitButton" type="Button" parent="." unique_id=1882111499]
+[node name="SettingsButton" type="Button" parent="." unique_id=1419987493]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -106,7 +126,111 @@ offset_bottom = 69.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_fgkus")
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="." unique_id=1882111499]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.5
+offset_top = 78.0
+offset_right = 74.5
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fgkus")
 text = "Exit"
+
+[node name="InfoButton" type="Button" parent="." unique_id=1843698531]
+layout_mode = 0
+offset_left = 1066.0
+offset_top = 561.0
+offset_right = 1135.0
+offset_bottom = 586.0
+text = "Info"
+
+[node name="UIDLabel" type="Label" parent="." unique_id=1258305569]
+layout_mode = 0
+offset_left = 994.0
+offset_top = 610.0
+offset_right = 1151.0
+offset_bottom = 633.0
+text = "UID: "
+label_settings = SubResource("LabelSettings_s4lrb")
+
+[node name="InfoPanel" type="Panel" parent="." unique_id=1625610562]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -138.5
+offset_right = 207.0
+offset_bottom = 138.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mgrm8")
+
+[node name="InfoText" type="RichTextLabel" parent="InfoPanel" unique_id=1414759878]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.5
+offset_right = 406.0
+offset_bottom = 269.5
+bbcode_enabled = true
+
+[node name="HowToPlayPanel" type="Panel" parent="." unique_id=231879959]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -207.0
+offset_top = -138.5
+offset_right = 207.0
+offset_bottom = 138.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mgrm8")
+
+[node name="InfoText" type="RichTextLabel" parent="HowToPlayPanel" unique_id=1923998915]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.5
+offset_right = 406.0
+offset_bottom = 269.5
+bbcode_enabled = true
+text = "[b]Gerakan:[/b]
+• Tekan [b]A[/b] untuk bergerak ke kiri
+• Tekan [b]D[/b] untuk bergerak ke kanan
+• Tekan [b]Spasi[/b] untuk melompat
+• Hold Spasi ketika di ladder untuk naik tangga
+
+[b]Berinteraksi:[/b]
+• Dekati terminal atau lever, lalu tekan [b]F[/b]
+
+[b]Tujuan:[/b]
+• Buka terminal untuk melihat kode
+• Isi bagian kosong dengan opsi jawaban yang tepat menggunakan left mouse button
+• Capai bendera untuk menyelesaikan level
+"
+
+[node name="CloseButton" type="Button" parent="HowToPlayPanel" unique_id=150481298]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 244.5
+offset_right = 405.0
+offset_bottom = 268.5
+text = "back"
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="EncyclopediaButton" to="." method="_on_encyclopedia_button_pressed"]

@@ -1,3 +1,85 @@
 [gd_scene format=3 uid="uid://bcvcem53ar01"]
 
-[node name="Encyclopedia" type="Node2D" unique_id=1436600630]
+[ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="1_rc1ta"]
+[ext_resource type="Script" uid="uid://bqh00pqkstvpi" path="res://scripts/encyclopedia.gd" id="2_30xml"]
+[ext_resource type="Texture2D" uid="uid://cnss4i8spmgcd" path="res://assets/visuals/f06e7883-6754-4cb3-8e39-607f1e9909a1.png" id="3_30xml"]
+
+[sub_resource type="Theme" id="Theme_nfjde"]
+default_font = ExtResource("1_rc1ta")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rc1ta"]
+bg_color = Color(0.09019608, 0.09019608, 0.09019608, 0.627451)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.09019608, 0.09019608, 0.09019608, 0.627451)
+border_blend = true
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Encyclopedia" type="Control" unique_id=1387823433]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_nfjde")
+script = ExtResource("2_30xml")
+
+[node name="F06e788367544Cb38e39607f1e9909a1" type="Sprite2D" parent="." unique_id=136258111]
+texture_filter = 1
+position = Vector2(575.5, 323.5)
+scale = Vector2(0.68839717, 0.6875664)
+texture = ExtResource("3_30xml")
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=1350334126]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="MainVBox" unique_id=1878932396]
+layout_mode = 2
+text = "Back"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainVBox" unique_id=1131073662]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainVBox/HBoxContainer" unique_id=2023666894]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="ConceptTree" type="Tree" parent="MainVBox/HBoxContainer/LeftPanel" unique_id=1710208289]
+custom_minimum_size = Vector2(250, 650)
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MainVBox/HBoxContainer" unique_id=851481901]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_rc1ta")
+
+[node name="RightPanel" type="VBoxContainer" parent="MainVBox/HBoxContainer/PanelContainer" unique_id=1077208752]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EntryTitle" type="Label" parent="MainVBox/HBoxContainer/PanelContainer/RightPanel" unique_id=215965701]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "asdadasdasd"
+
+[node name="EntryContent" type="RichTextLabel" parent="MainVBox/HBoxContainer/PanelContainer/RightPanel" unique_id=1845817117]
+layout_mode = 2
+bbcode_enabled = true
+text = "dsaasd"
+fit_content = true

@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dl1c0vpg40b3y"]
+
+[ext_resource type="FontFile" uid="uid://dmqpvdy83f7t7" path="res://assets/fonts/Peaberry Font Family/Peaberry Base/PeaberryBase.ttf" id="1_jv51r"]
+[ext_resource type="Script" uid="uid://dkeuwdokib5wg" path="res://scripts/sensen's_guide.gd" id="2_6opwe"]
+[ext_resource type="Texture2D" uid="uid://bvkintey8m51" path="res://assets/characters/sensen-sheet.png" id="2_onihx"]
+
+[sub_resource type="Theme" id="Theme_6opwe"]
+default_font = ExtResource("1_jv51r")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrgj"]
+atlas = ExtResource("2_onihx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1717h"]
+atlas = ExtResource("2_onihx")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rdi5"]
+atlas = ExtResource("2_onihx")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7ejk"]
+atlas = ExtResource("2_onihx")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7itdc"]
+atlas = ExtResource("2_onihx")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ldssr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1717h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rdi5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7ejk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7itdc")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3bmmo"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.7058824)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_evp5x"]
+
+[node name="SensenGuide" type="Control" unique_id=30897500]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+theme = SubResource("Theme_6opwe")
+script = ExtResource("2_6opwe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=389429442]
+position = Vector2(1069.0001, 450.00003)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_ldssr")
+animation = &"idle"
+flip_h = true
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1444684776]
+layout_mode = 0
+offset_top = 489.0
+offset_right = 1151.0
+offset_bottom = 649.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_3bmmo")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1869998840]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1343925992]
+layout_mode = 2
+text = "Sensen"
+label_settings = SubResource("LabelSettings_evp5x")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=2094271142]
+layout_mode = 2
+bbcode_enabled = true
+text = "i like indians frfr
+"
+fit_content = true
