@@ -886,6 +886,13 @@ sources/2 = SubResource("TileSetAtlasSource_xampj")
 font = ExtResource("6_ltlq2")
 font_size = 24
 
+[sub_resource type="Theme" id="Theme_xampj"]
+default_font = ExtResource("6_ltlq2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_xev4b"]
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xampj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xev4b"]
@@ -1005,6 +1012,15 @@ label_settings = SubResource("LabelSettings_m2cpo")
 
 [node name="LogicPanel" parent="UILayer" unique_id=1036193708 instance=ExtResource("9_kj523")]
 visible = false
+
+[node name="CoordsLabel" type="Label" parent="UILayer" unique_id=1643069188]
+offset_left = 929.0
+offset_top = 599.0
+offset_right = 1057.0
+offset_bottom = 622.0
+theme = SubResource("Theme_xampj")
+text = "Platform Pos A"
+label_settings = SubResource("LabelSettings_xev4b")
 
 [node name="WorldBlocker" type="StaticBody2D" parent="." unique_id=1563516979]
 position = Vector2(0, 1)

@@ -48,7 +48,7 @@ func _start_sensen_briefing() -> void:
 		"Hati-hati — kalau energi tidak pernah mencapai batas, gear berputar [b]selamanya[/b]. Pastikan loop bisa berhenti.",
 		"Ada [b]dua gear[/b], masing-masing dengan terminalnya sendiri. Atur keduanya. Good luck!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 	
 func _on_terminal_a(_terminal: Node) -> void:
 	active_gear = "A"

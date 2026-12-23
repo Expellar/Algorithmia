@@ -11,8 +11,8 @@ signal choice_run(choices: Array[String])
 
 var code_template: String = ""
 var blanks: Array = []
-var unique_choices: bool = false          # if true, each option can be picked in only one blank
-var option_buttons: Array = []            # option_buttons[blank_index] = { option_text: Button }
+var unique_choices: bool = false # if true, each option can be picked in only one blank
+var option_buttons: Array = [] # option_buttons[blank_index] = { option_text: Button }
 
 func _ready() -> void:
 	visible = false
@@ -43,7 +43,7 @@ func _build_choice_ui() -> void:
 		group_label.text = "Blank %d:" % (blank_index + 1)
 		choice_container.add_child(group_label)
 
-		var buttons_for_blank := {}   # option_text -> Button
+		var buttons_for_blank := {}   # option_text is created as button nodes
 		for opt in blanks[blank_index]["options"]:
 			var btn := Button.new()
 			btn.text = opt
@@ -51,6 +51,14 @@ func _build_choice_ui() -> void:
 			choice_container.add_child(btn)
 			buttons_for_blank[opt] = btn
 		option_buttons.append(buttons_for_blank)
+		
+func _on_option_chosen(blank_index: int, chosen: String) -> void:
+	SfxManager.play("button_clicked")
+	blanks[blank_index]["chosen"] = chosen
+	_render_code()
+	_update_run_button()
+	if unique_choices:
+		_refresh_button_states()
 
 func open() -> void:
 	visible = true
@@ -60,13 +68,7 @@ func close() -> void:
 	visible = false
 	get_tree().call_group("player", "set_input_enabled", true)
 
-func _on_option_chosen(blank_index: int, chosen: String) -> void:
-	SfxManager.play("button_clicked")
-	blanks[blank_index]["chosen"] = chosen
-	_render_code()
-	_update_run_button()
-	if unique_choices:
-		_refresh_button_states()
+
 
 # disable options already chosen in OTHER blanks (unique mode only)
 func _refresh_button_states() -> void:

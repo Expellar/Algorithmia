@@ -44,5 +44,5 @@ func _fall_down() -> void:
 # lock(): lock gate position
 func set_locked() -> void:
 	is_locked = true
-	lock_sprite.play("Locked")   # animasi mengunci
+	lock_sprite.play("Locked")   # lock animation
 	

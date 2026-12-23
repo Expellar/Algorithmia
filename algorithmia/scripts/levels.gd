@@ -69,21 +69,28 @@ func _build_level_buttons(levels: Array) -> void:
 	for i in levels.size():
 		var level = levels[i]
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(420, 60)   
-		var level_number: int = level.get("number", 0)   # level numbers from data
+		btn.custom_minimum_size = Vector2(420, 60)
+		var level_number: int = level.get("number", 0)
 		var path: String = level["path"]
 
-		if ResourceLoader.exists(path):
-			# added cleared if level is cleared
-			if UserConfig.is_cleared(level_number):
-				btn.text = "%s  ✓ Cleared" % level["name"]
-			else:
-				btn.text = level["name"]
+		if _is_level_locked(level_number):
+			# locked — previous level not cleared yet
+			btn.text = "%s Locked" % level["name"]
+			btn.disabled = true
+		elif UserConfig.is_cleared(level_number):
+			btn.text = "%s  ✓ Cleared" % level["name"]
 			btn.pressed.connect(_on_level_selected.bind(path))
 		else:
-			btn.text = "%s (belum dibuat)" % level["name"]
-			btn.disabled = true
+			btn.text = level["name"]
+			btn.pressed.connect(_on_level_selected.bind(path))
+
 		level_list.add_child(btn)
+
+# level 1 always open, others need the previous level cleared
+func _is_level_locked(level_number: int) -> bool:
+	if level_number <= 1:
+		return false   # level 1 always unlocked
+	return not UserConfig.is_cleared(level_number - 1)   # locked if previous not cleared
 
 func _on_level_selected(path: String) -> void:
 	SceneTransition.change_scene(path)

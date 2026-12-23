@@ -45,12 +45,12 @@ func _start_sensen_briefing() -> void:
 		"Susun isi function agar area menjadi aman dan bisa dilewati. Perhatikan: mengubah tampilan saja belum tentu menghilangkan bahaya.",
 		"Isi kedua bagian kosong dengan benar. Good luck!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 
 func _on_terminal_activated(_terminal: Node) -> void:
 	var opts: Array = [
 		["danger = False", "danger = True", "danger = 100"],
-		["spike.tile(\"snowman\")", "spike.tile(\"platform \")", "remove_tiles()"],
+		["spike.tile(\"snowman\")", "spike.tile(\"platform\")", "remove_tiles()"],
 	]
 	logic_panel.setup(
 		"# def membuat function bernama secure.\n# Isi function menentukan apa yang terjadi saat dipanggil.\ndef secure():\n    {BLANK_0}\n    {BLANK_1}\n\nsecure()",
@@ -61,45 +61,38 @@ func _on_terminal_activated(_terminal: Node) -> void:
 	logic_panel.open()
 
 func _on_choice_run(choices: Array[String]) -> void:
-	# evaluator translates each choice into an action code; the world shows right/wrong
-	var actions := RuleEvaluator.evaluate_level7(choices)
-	_run_danger_action(actions[0])
-	_run_tile_action(actions[1])
-	print("[Level7] actions: ", actions)
+	# run each choice literally; the world shows whether it is correct
+	_run_danger_action(choices[0])
+	_run_tile_action(choices[1])
+	print("[Level7] choices: ", choices)
 
-# BLANK 0: danger (SpikeZone) action
+# BLANK 0: danger action
 func _run_danger_action(action: String) -> void:
 	match action:
-		"disable_danger":
-			spike_zone.monitoring = false
-		"enable_danger":
-			spike_zone.monitoring = true
-		"invalid":
-			pass   # danger stays on
+		"danger = False":
+			spike_zone.set_deferred("monitoring", false)   # danger off
+		"danger = True":
+			spike_zone.set_deferred("monitoring", true)    # danger stays on
+		"danger = 100":
+			pass   # invalid — danger unchanged (stays on)
 
 # BLANK 1: tile action
 func _run_tile_action(action: String) -> void:
 	match action:
-		"tile_snowman":
-			# turn spike tiles into snowman (visually safe)
+		"spike.tile(\"snowman\")":
+			# spike tiles become snowman (visually safe)
 			for cell in spike_layer.get_used_cells():
 				if spike_layer.get_cell_atlas_coords(cell) == SPIKE_COORDS:
 					spike_layer.set_cell(cell, SOURCE_ID, SNOWMAN_COORDS)
-				if spike_layer.get_cell_atlas_coords(cell) == PLATFORM_COORDS:
-					spike_layer.set_cell(cell, SOURCE_ID, SNOWMAN_COORDS)
-		"tile_platform":
-			# turn snowman back into spike new hazard on safe ground
+		"spike.tile(\"platform\")":
+			# spike tiles become platform
 			for cell in spike_layer.get_used_cells():
 				if spike_layer.get_cell_atlas_coords(cell) == SPIKE_COORDS:
 					spike_layer.set_cell(cell, SOURCE_ID, PLATFORM_COORDS)
-				if spike_layer.get_cell_atlas_coords(cell) == SNOWMAN_COORDS:
-					spike_layer.set_cell(cell, SOURCE_ID, PLATFORM_COORDS)
-		"remove_platform":
-			# erase all platform tiles footing vanishes, player falls
+		"remove_tiles()":
+			# erase platform tiles — footing vanishes, player falls
 			for cell in platform_layer.get_used_cells():
 				platform_layer.erase_cell(cell)
-		"invalid":
-			pass
 
 func _on_target_reached(body: Node) -> void:
 	if body.is_in_group("player"):
@@ -123,10 +116,10 @@ func _show_defeat() -> void:
 	add_child(defeat_screen)
 	defeat_screen.retry_pressed.connect(_on_retry)
 	defeat_screen.menu_pressed.connect(_on_menu)
-	
+
 func _show_victory() -> void:
 	get_tree().paused = true
-	hud.visible = false                   
+	hud.visible = false
 	victory_screen = VICTORY_SCENE.instantiate()
 	victory_screen.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(victory_screen)
@@ -137,7 +130,7 @@ func _on_next_level() -> void:
 	SfxManager.play("button_clicked")
 	get_tree().paused = false
 	SceneTransition.change_scene("res://scenes/levels/level_8.tscn")
-	
+
 func _on_level_selection() -> void:
 	SfxManager.play("button_clicked")
 	get_tree().paused = false
@@ -145,10 +138,10 @@ func _on_level_selection() -> void:
 
 func _on_retry() -> void:
 	SfxManager.play("button_clicked")
-	get_tree().paused = false          
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_menu() -> void:
 	SfxManager.play("button_clicked")
-	get_tree().paused = false          
+	get_tree().paused = false
 	SceneTransition.change_scene("res://scenes/levels.tscn")

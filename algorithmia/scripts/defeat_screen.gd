@@ -14,7 +14,14 @@ func _ready() -> void:
 	checkpoint_button.pressed.connect(func(): checkpoint_retry_pressed.emit())
 	menu_button.pressed.connect(func(): menu_pressed.emit())
 	checkpoint_button.visible = false
-	lose_sfx.play()           
+	lose_sfx.play()
 
+# when a checkpoint exists: show checkpoint retry, hide plain retry
+# (to prevent players to click restart from start)
 func show_checkpoint_option(show: bool) -> void:
-	checkpoint_button.visible = show
+	if show:
+		checkpoint_button.visible = true
+		retry_button.visible = false
+	else:
+		checkpoint_button.visible = false
+		retry_button.visible = true

@@ -15,13 +15,13 @@ const RESOLUTIONS := [
 	Vector2i(1920, 1080),
 ]
 
-var is_loading := false   # cegah save saat menyetel nilai UI dari config
+var is_loading := false   # prevent saving when setting UI values from config
 var pending_resolution_index: int = 0
 
 func _ready() -> void:
 	_populate_resolutions()
 
-	# set nilai UI dari UserConfig (sebelum connect, biar tidak memicu save)
+	# set ui values from user config
 	is_loading = true
 	master_slider.value = UserConfig.get_master_volume()
 	music_slider.value = UserConfig.get_music_volume()
@@ -68,7 +68,7 @@ func _populate_resolutions() -> void:
 	resolution_option.clear()
 	var screen_size := DisplayServer.screen_get_size()
 	for res in RESOLUTIONS:
-		# hanya tampilkan resolusi yang muat di layar
+		# only display resolutions that fit the screen
 		if res.x <= screen_size.x and res.y <= screen_size.y:
 			resolution_option.add_item("%d x %d" % [res.x, res.y])
 
@@ -82,6 +82,7 @@ func _on_apply_button_pressed() -> void:
 	var res: Vector2i = RESOLUTIONS[pending_resolution_index]
 	DisplayServer.window_set_size(res)
 	var screen_size := DisplayServer.screen_get_size()
+	@warning_ignore("integer_division")
 	DisplayServer.window_set_position((screen_size - res) / 2)
 	UserConfig.set_resolution_index(pending_resolution_index)
 	print("[Settings] applied: ", res, " | actual: ", DisplayServer.window_get_size())

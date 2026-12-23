@@ -1,6 +1,6 @@
 extends Area2D
 
-signal lever_changed(is_right: bool)
+
 
 @export var start_right: bool = true      # starting position: false = left (inactive)
 @export var use_timer: bool = false       # if true, lever turns off by itself after timer_duration
@@ -18,6 +18,8 @@ var locked: bool = false
 var time_left: float = 0.0
 var counting_down: bool = false
 
+signal lever_changed(is_right: bool)
+
 func _ready() -> void:
 	body_entered.connect(func(b): if b.is_in_group("player"): player_in_range = true)
 	body_exited.connect(func(b): if b.is_in_group("player"): player_in_range = false)
@@ -26,7 +28,7 @@ func _ready() -> void:
 	# set starting state from export, and show the matching frame
 	is_right = start_right
 	_show_resting_frame()
-
+	_update_color() 
 	# hide the timer label unless the lever is on with a timer
 	if timer_label:
 		timer_label.visible = false
@@ -38,7 +40,7 @@ func _process(delta: float) -> void:
 	if player_in_range and Input.is_action_just_pressed("interact") and not animating:
 		_toggle()
 
-	# countdown while active (timer mode only)
+	# countdown while active (timer mode only: level 10/stage 3)
 	if counting_down:
 		time_left -= delta
 		if timer_label:
@@ -54,6 +56,7 @@ func _toggle() -> void:
 	anim.play(anim_name)
 	anim.frame = 0
 	lever_changed.emit(is_right)
+	_update_color() 
 	print("[Lever] toggle, is_right=", is_right, " use_timer=", use_timer, " timer_label=", timer_label)
 	if use_timer:
 		if is_right:
@@ -79,6 +82,7 @@ func _auto_off() -> void:
 	_stop_countdown()
 	anim.play("right-to-left")
 	lever_changed.emit(false)
+	_update_color()
 
 func _on_anim_finished() -> void:
 	animating = false
@@ -98,3 +102,10 @@ func lock_on() -> void:
 	locked = true
 	if timer_label:
 		timer_label.visible = false
+		
+
+func _update_color() -> void:
+	if is_right:
+		anim.modulate = Color(0.5, 1.0, 0.5)   # green when on
+	else:
+		anim.modulate = Color(1.0, 0.5, 0.5)   # red when off

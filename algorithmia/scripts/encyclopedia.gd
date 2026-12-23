@@ -9,12 +9,12 @@ const ENTRIES := {
 	1: {
 		"concept": "If-Else",
 		"title": "Level 1 — Pengenalan If-Else",
-		"content": "[b]If-else[/b] adalah cara program membuat keputusan.\n\nProgram memeriksa sebuah [b]kondisi[/b]. Jika kondisi benar (True), blok [code]if[/code] dijalankan. Jika salah (False), blok [code]else[/code] yang dijalankan.\n\n[code]if kondisi:\n    lakukan_ini()\nelse:\n    lakukan_itu()[/code]\n\nDi level ini, kondisi menentukan apakah platform turun menjadi jembatan. Komputer menjalankan perintah persis seperti yang kamu tulis — jika kondisimu keliru, platform bergerak ke tempat yang salah.",
+		"content": "[b]If-else[/b] adalah cara program membuat keputusan.\n\nProgram memeriksa sebuah [b]kondisi[/b]. Jika kondisi benar (True), blok if dijalankan. Jika salah (False), blok else yang dijalankan.\n\n[code]if kondisi:\n    lakukan_ini()\nelse:\n    lakukan_itu()[/code]\n\nDi level ini, kondisi menentukan apakah platform turun menjadi jembatan. Komputer menjalankan perintah persis seperti yang kamu tulis — jika kondisimu keliru, platform bergerak ke tempat yang salah.",
 	},
 	2: {
 		"concept": "If-Else",
 		"title": "Level 2 — Membaca Keadaan",
-		"content": "Kondisi tidak selalu bernilai tetap. Kadang ia bergantung pada [b]keadaan[/b] di dunia.\n\nLever punya dua posisi: [code]lever.is_right[/code] bernilai [b]True[/b] jika ke kanan, [b]False[/b] jika ke kiri.\n\nKamu harus membaca keadaan lever lebih dulu, baru memilih kondisi yang cocok. Cabang [code]else[/code] di sini bukan sekadar 'gagal' — ia menghasilkan akibat nyata yang berbeda.",
+		"content": "Kondisi tidak selalu bernilai tetap. Dapat bergantung pada [b]keadaan[/b] di dunia.\n\nLever punya dua kondisi: [code]lever.is_active[/code] bernilai [b]True[/b] saat lever menyala (berwarna hijau), dan [code]lever.is_off[/code] bernilai [b]True[/b] saat lever mati (berwarna merah).\n\nKamu harus membaca keadaan lever lebih dulu, baru memilih kondisi yang cocok. Cabang else di sini bukan sekadar 'gagal' — ia menghasilkan akibat nyata yang berbeda.",
 	},
 	3: {
 		"concept": "If-Else",
@@ -54,11 +54,10 @@ const ENTRIES := {
 	10: {
 		"concept": "Combined",
 		"title": "Level 10 — Menggabungkan Semua Konsep",
-		"content": "Dalam pemrograman sungguhan, [b]if-else[/b], [b]loop[/b], dan [b]function[/b] jarang berdiri sendiri. Kekuatan sebenarnya muncul saat ketiganya digabungkan.\n\n[b]Loop yang berisi keputusan[/b]\nKamu bisa mengulang sesuatu sambil membuat keputusan di tiap putaran. Di stage pertama, dua platform bergerak selama kedua lever aktif, dan tiap putaran memeriksa apakah platform sudah mencapai batas:\n[code]while lever_A and lever_B:\n    if platform.at_limit:\n        platform.reverse()\n    else:\n        platform.move()[/code]\nLoop membungkus if-else — mengulang terus, sambil memutuskan arah tiap kali.\n\n[b]Function yang menerima nilai[/b]\nDengan [b]parameter[/b], satu function bisa memberi hasil berbeda. Di stage kedua, gear diputar lewat function yang menerima sudut:\n[code]def rotate(angle):\n    gear.angle = gear.angle + angle\n\nrotate(90)   # berputar 90 derajat[/code]\nFunction yang sama bisa memutar berapa pun, tergantung nilai yang diberikan.\n\n[b]Kondisi majemuk: and vs or[/b]\nKetika satu kondisi tidak cukup, gabungkan dengan [code]and[/code] atau [code]or[/code]. Di stage ketiga, ada tiga lever bertimer, dan loop berjalan selama masih ada yang mati:\n[code]while lever_1.is_off or lever_2.is_off or lever_3.is_off:[/code]\n[code]or[/code] bernilai benar jika [b]salah satu[/b] bagian benar, jadi loop berhenti hanya saat [b]semua[/b] lever menyala. Bandingkan dengan [code]and[/code] yang menuntut [b]semua[/b] bagian benar sekaligus. Memilih operator yang tepat menentukan kapan loop berhenti.\n\n[b]Mengapa ini penting[/b]\nHampir semua program nyata adalah gabungan konsep-konsep ini: loop yang membuat keputusan, function yang fleksibel, dan kondisi yang digabungkan. Memahami cara mereka berpadu adalah fondasi untuk menulis program sungguhan.",
+		"content": "Dalam pemrograman sungguhan, [b]if-else[/b], [b]loop[/b], dan [b]function[/b] jarang berdiri sendiri. Kekuatan sebenarnya muncul saat ketiganya digabungkan.\n\n[b]Loop yang berisi keputusan[/b]\nKamu bisa mengulang sesuatu sambil membuat keputusan di tiap putaran. Di stage pertama, dua platform bergerak selama kedua lever aktif, dan tiap putaran memeriksa apakah platform sudah mencapai batas:\n[code]while lever_A and lever_B:\n    if platform.at_limit:\n        platform.reverse()\n    else:\n        platform.move()[/code]\nLoop membungkus if-else — mengulang terus, sambil memutuskan arah tiap kali.\n\n[b]Function yang menerima nilai[/b]\nDengan [b]parameter[/b], satu function bisa memberi hasil berbeda. Di stage kedua, gear diputar lewat function yang menerima sudut:\n[code]def rotate(angle):\n    gear.angle = gear.angle + angle\n\nrotate(90)[/code]\nFunction yang sama bisa memutar berapa pun, tergantung nilai yang diberikan.\n\n[b]Kondisi majemuk: and vs or[/b]\nKetika satu kondisi tidak cukup, gabungkan dengan [code]and[/code] atau [code]or[/code]. Di stage ketiga, ada tiga lever bertimer, dan loop berjalan selama masih ada yang mati:\n[code]while lever_1.is_off or lever_2.is_off or lever_3.is_off:[/code]\n[code]or[/code] bernilai benar jika [b]salah satu[/b] bagian benar, jadi loop berhenti hanya saat [b]semua[/b] lever menyala. Bandingkan dengan [code]and[/code] yang menuntut [b]semua[/b] bagian benar sekaligus. Memilih operator yang tepat menentukan kapan loop berhenti.\n\n[b]Mengapa ini penting[/b]\nHampir semua program nyata adalah gabungan konsep-konsep ini: loop yang membuat keputusan, function yang fleksibel, dan kondisi yang digabungkan. Memahami cara mereka berpadu adalah fondasi untuk menulis program sungguhan.",
 	},
 }
-
-# struktur konsep → level, buat bikin tree
+# concept structure to levels
 const CONCEPT_STRUCTURE := [
 	{"concept": "If-Else", "levels": [1, 2, 3]},
 	{"concept": "Loop", "levels": [4, 5, 6]},
@@ -86,11 +85,11 @@ func _build_tree() -> void:
 		concept_item.set_selectable(0, false)
 		for level_num in concept_data["levels"]:
 			var level_item := tree.create_item(concept_item)
-			# locked kalau belum clear
+			# locked if note cleared
 			if UserConfig.is_cleared(level_num):
 				level_item.set_text(0, "Level %d" % level_num)
 			else:
-				level_item.set_text(0, "Level %d  🔒" % level_num)
+				level_item.set_text(0, "Level %d  Locked" % level_num)
 			level_item.set_metadata(0, level_num)
 
 func _on_item_selected() -> void:

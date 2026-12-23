@@ -39,9 +39,9 @@ func _start_sensen_briefing() -> void:
 		"[code]range(N)[/code] berarti ulangi perintah sebanyak [b]N[/b] kali. Jadi [code]range(3)[/code] mengulang 3 kali.",
 		"Tiap pengulangan, gear berputar 45 derajat. Perhatikan: [code]rotasi = rotasi + 45[/code] menambah rotasi tiap putaran.",
 		"Tugasmu: isi angka [b]N[/b] yang tepat agar gear berputar cukup untuk membuka jalan.",
-		"Hitung baik-baik ya, terlalu sedikit atau terlalu banyak sama-sama gagal. Good luck!",
+		"Hitung baik-baik ya, gear akan reset setiap kali terminal di run. Good luck!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 
 func _on_terminal_activated(_terminal: Node) -> void:
 	var opts: Array = [
@@ -54,12 +54,11 @@ func _on_terminal_activated(_terminal: Node) -> void:
 		"Berapa kali harus diulang?"
 	)
 	logic_panel.open()
-
+	
 func _on_choice_run(choices: Array[String]) -> void:
 	var times := int(choices[0])
-	var total_rotation := RuleEvaluator.evaluate_level4(times, NOTCH_ANGLE)
 	gear.run_loop(times)
-	print("[Level4] ", times, " kali → total rotasi: ", total_rotation)
+	print("[Level4] ", times, " times, total rotation: ", times * NOTCH_ANGLE)
 
 func _on_target_reached(body: Node) -> void:
 	if body.is_in_group("player"):

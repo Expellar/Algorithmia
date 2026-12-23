@@ -4,10 +4,10 @@ signal loop_finished(final_rotation: float)
 
 @export var step_time: float = 0.3
 
-# for level 4-5 rotating (may be used later in later stages)
+# for level 4-5 rotating 
 @export var step_angle: float = 45.0
 
-# for level 6 rotating gear with animation and energy (may be used later in later stages)
+# for level 6 rotating gear with animation and energy
 @export var strating_energy: int = 3
 @export var step_height: float = 40.0
 @export var move_direction: int = -1   #direction 1 for down -1 for up
@@ -41,7 +41,7 @@ func run_loop(times: int) -> void:
 
 
 # func for level 6 (while loop)
-func run_while(batas: int, energy_used: int) -> void:
+func run_while(limit: int, energy_used: int) -> void:
 	if energy_leftover <= 0:   # guard action
 		return
 	if is_running:
@@ -57,7 +57,7 @@ func run_while(batas: int, energy_used: int) -> void:
 	gear.play("Active")
 	var max_iter := 100
 	var iter := 0
-	while energy > batas and iter < max_iter:
+	while energy > limit and iter < max_iter:
 		# moved rope 1 step
 		var target_y := rope.position.y + (step_height * move_direction)
 		var tween := create_tween()
@@ -75,13 +75,13 @@ func run_while(batas: int, energy_used: int) -> void:
 	gear.frame = 0
 	is_running = false
 
-func _update_energy(nilai: int) -> void:
+func _update_energy(energies: int) -> void:
 	# update energy count label
-	energy_count.text = str(nilai)
+	energy_count.text = str(energies)
 	# updates the energy icon via animation
-	if nilai >= 3:
+	if energies >= 3:
 		energy_icon.frame = 0        # full
-	elif nilai >= 1:
+	elif energies >= 1:
 		energy_icon.frame = 1        # halved
 	else:
 		energy_icon.frame = 2        # empty

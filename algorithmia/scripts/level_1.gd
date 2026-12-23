@@ -19,6 +19,7 @@ func _ready() -> void:
 	MusicManager.play_level()
 	terminal.terminal_activated.connect(_on_terminal_activated)
 	logic_panel.choice_run.connect(_on_choice_run)
+	target_zone.body_entered.connect(_on_target_reached)
 	fall_zone.body_entered.connect(_on_fall)
 	win_announcement.visible = false
 	if hud.has_method("set_level_name"):
@@ -32,18 +33,18 @@ func _start_sensen_briefing() -> void:
 		"Sebelum itu ini adalah cara menggerakan karakter kamu, cara bergerak: tekan [b]A[/b] untuk kiri, [b]D[/b] untuk kanan, dan [b]Spasi[/b] untuk melompat.",
 		"Di depan kamu ada sebuah [b]terminal[/b] yang bentuknya seperti tombol. Dekati, lalu tekan [b]F[/b] untuk membukanya.",
 		"Di dalam terminal ada kode. Tugasmu adalah mengisi bagian kosong agar kode berjalan benar, dan kamu dapat ke posisi flag untuk lanjut ke next level",
-		"[code]Platform[/code] mewakili platform yang bisa digerakkan. [code]platform.move_to()[/code] memindahkannya.",
+		"Platform mewakili platform yang bisa digerakkan. platform.move_to() memindahkannya.",
 		"Di level ini kamu belajar [b]if-else[/b]: jika (if) kondisi benar, akan melakukan satu hal, jika tidak (else), melakukan hal lain.",
 		"Pilih kondisi yang benar agar platform turun menjadi jembatan. Lalu seberangi menuju flag. Good luck!",
 	]
-	sensen.start_briefing(dialogue)
-	
+	sensen._start_briefing(dialogue)
+
 func _on_terminal_activated(_terminal: Node) -> void:
 	var opts: Array = [
-		["button.is_pressed == True", "button.is_pressed == False", "10 > 50"],
+		["1 + 1 == 2", "1 + 1 == 3", "10 > 50"],
 	]
 	logic_panel.setup(
-		"# move_to() menggerakkan platform ke posisi tertentu.\n# target_y kecil = naik, target_y besar = turun.\ndef update_platform(lever, platform):\n    if {BLANK_0}:\n        platform.move_to(target_y=200)   \n    else:\n        platform.move_to(target_y=54)   ",
+		"# move_to() menggerakkan platform ke posisi tertentu.\n# target_y kecil = naik, target_y besar = turun.\ndef update_platform(lever, platform):\n	if {BLANK_0}:\n		platform.move_to(target_y=200)	\n	else:\n		platform.move_to(target_y=54)",
 		opts,
 		"level_1_ifelse.py",
 		"Pilih kondisi yang benar:"
@@ -51,32 +52,51 @@ func _on_terminal_activated(_terminal: Node) -> void:
 	logic_panel.open()
 
 func _on_choice_run(choices: Array[String]) -> void:
-	var target_y := RuleEvaluator.evaluate(choices[0], world_state)
-	platform.move_to(target_y)
-	print("[Level1] platform -> y=", target_y)
-	
+	# evaluate the chosen condition
+	var condition_result := _eval_condition(choices[0])
+	if condition_result:
+		_move_platform(200)   # if condition: platform goes down 
+		print("if branch platform down (y=200)") # debug
+	else:
+		_move_platform(54)    # else condition: platform goes up
+		print("else branch platform up (y=54)") # debug
+
+# move the platform
+func _move_platform(target_y: float) -> void:
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(platform, "position:y", target_y, 0.5)
+
+# evaluate the chosen condition to true/false
+func _eval_condition(cond: String) -> bool:
+	match cond:
+		"1 + 1 == 2": return true    # correct condition
+		"1 + 1 == 3": return false   # false
+		"10 > 50": return false      # false (10 is not > 50)
+		_: return false
+
 func _on_target_reached(body: Node) -> void:
 	if body.is_in_group("player"):
 		_show_victory()
 		UserConfig.mark_cleared(1)
-		print("[Level1] MENANG")
+		print("[Level1] WIN")
 
 func _on_fall(body: Node) -> void:
 	if body.is_in_group("player") and defeat_screen == null:
 		_show_defeat()
-		
+
 func _show_defeat() -> void:
 	get_tree().paused = true
-	hud.visible = false                   
+	hud.visible = false
 	defeat_screen = DEFEAT_SCENE.instantiate()
 	defeat_screen.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(defeat_screen)
 	defeat_screen.retry_pressed.connect(_on_retry)
 	defeat_screen.menu_pressed.connect(_on_menu)
-	
+
 func _show_victory() -> void:
 	get_tree().paused = true
-	hud.visible = false                   
+	hud.visible = false
 	victory_screen = VICTORY_SCENE.instantiate()
 	victory_screen.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(victory_screen)
@@ -87,7 +107,7 @@ func _on_next_level() -> void:
 	SfxManager.play("button_clicked")
 	get_tree().paused = false
 	SceneTransition.change_scene("res://scenes/levels/level_2.tscn")
-	
+
 func _on_level_selection() -> void:
 	SfxManager.play("button_clicked")
 	get_tree().paused = false
@@ -95,10 +115,10 @@ func _on_level_selection() -> void:
 
 func _on_retry() -> void:
 	SfxManager.play("button_clicked")
-	get_tree().paused = false          
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_menu() -> void:
 	SfxManager.play("button_clicked")
-	get_tree().paused = false          
+	get_tree().paused = false
 	SceneTransition.change_scene("res://scenes/levels.tscn")

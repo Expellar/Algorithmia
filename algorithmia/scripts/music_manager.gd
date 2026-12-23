@@ -9,14 +9,14 @@ var current_track: String = ""   # keep track of which track is playing currentl
 
 func _ready() -> void:
 	add_child(player)
-	player.bus = "Music"   # route ke bus Music (biar kena slider volume)
+	player.bus = "Music"   # route to bus Music (volume slidre will be able to adjust the volume)
 	player.finished.connect(_on_finished)
 
 func play_level() -> void:
 	if current_track == "level":
 		return
 	current_track = "level"
-	_reset_volume()          # pastikan volume normal
+	_reset_volume()          # reset volume to normal after stage completed
 	player.stream = level_music
 	player.play()
 
@@ -44,6 +44,5 @@ func fade_out(duration: float = 1.0) -> void:
 	player.stop()
 	current_track = ""
 
-# kembalikan volume normal (dipanggil saat musik baru mulai)
 func _reset_volume() -> void:
 	player.volume_db = 0.0

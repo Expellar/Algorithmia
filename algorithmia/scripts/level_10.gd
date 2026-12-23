@@ -6,8 +6,8 @@ const VICTORY_SCENE := preload("res://scenes/victory_screen.tscn")
 @onready var logic_panel: Control = $UILayer/LogicPanel
 @onready var top_platform: AnimatableBody2D = $TopPlatform
 @onready var bottom_platform: AnimatableBody2D = $BottomPlatform
-@onready var lever_a: Area2D = $LeverController
-@onready var lever_b: Area2D = $LeverController2
+@onready var lever_a: Area2D = $LeverController2
+@onready var lever_b: Area2D = $LeverController
 @onready var hud: CanvasLayer = $Hud
 @onready var target_zone: Area2D = $FinishLine/TargetZone
 @onready var checkpoint_zone: Area2D = $CheckpointZone
@@ -68,7 +68,11 @@ var bottom_start_y: float
 var lever_active: bool = false
 var platforms_running: bool = false
 var active_tween: Tween = null
-var code_correct: bool = false
+
+# stage 1 chosen conditions
+var stage1_cond_0: String = ""
+var stage1_cond_1: String = ""
+var stage1_code_run: bool = false
 
 var checkpoint_position: Vector2
 var checkpoint_reached: bool = false
@@ -115,7 +119,6 @@ func _ready() -> void:
 		hud.set_level_name("Level 10 — Combined")
 
 	if UserConfig.temp_checkpoint_active:
-		# respawn from checkpoint
 		await get_tree().process_frame
 		var player := get_tree().get_first_node_in_group("player")
 		if player:
@@ -127,15 +130,14 @@ func _ready() -> void:
 				if child is CollisionShape2D:
 					child.set_deferred("disabled", true)
 			world_blocker_stage2.set_deferred("disabled", true)
-			pan_to_stage3()   # auto-walk + dialog stage 3
+			pan_to_stage3()
 		else:
 			camera.global_position = stage2_camera_pos
 			for child in world_blocker_stage1.get_children():
 				if child is CollisionShape2D:
 					child.set_deferred("disabled", true)
-			pan_to_stage2()   # auto-walk + dialog stage 2
+			pan_to_stage2()
 	else:
-		# fresh start — dialog stage 1
 		_sensen_stage1()
 
 func _on_terminal_activated(_terminal: Node) -> void:
@@ -157,23 +159,23 @@ func _sensen_stage1() -> void:
 	var dialogue: Array[String] = [
 		"Wah, akhirnya kita sampai di level puncak! Semua ilmu yang sudah kamu kumpulkan bakal diuji di sini.",
 		"Di stage pertama ini, ada dua platform dan dua lever. Ingat konsep [code]and[/code]—kedua syaratnya harus benar, ya!",
-		"Nyalakan platformnya, lalu matikan kedua lever di waktu yang pas. Good luck!",
+		"Nyalakan platformnya, lalu matikan salah-satu lever di waktu yang pas. Atau kamu bisa pake cara lain hehe c: Good luck!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 
 func _sensen_stage2() -> void:
 	var dialogue: Array[String] = [
 		"Masuk ke stage dua! Gear ini bakal terus berputar selama lever-nya aktif. Cari celah buat menghentikannya di posisi yang tepat.",
 		"Manfaatkan trampolin di sekitar buat melompat ke arah bendera. Kamu pasti bisa!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 
 func _sensen_stage3() -> void:
 	var dialogue: Array[String] = [
 		"Stage terakhir! Ada tiga lever, tapi masing-masing punya timer. Kamu harus gerak cepat!",
 		"Pilih operator logika yang paling pas, lalu aktifkan ketiganya secara bersamaan. Tunjukkan kehebatanmu, programmer!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 
 func _sensen_finish() -> void:
 	var dialogue: Array[String] = [
@@ -182,15 +184,15 @@ func _sensen_finish() -> void:
 		"Bekal ini sudah lebih dari cukup untuk mulai belajar pemrograman yang lebih dalam. Aku bangga banget sama progress-mu!",
 		"Terima kasih sudah belajar bareng Sensen sejauh ini. Sampai jumpa di petualangan coding berikutnya, programmer!",
 	]
-	sensen.start_briefing(dialogue)
-	
+	sensen._start_briefing(dialogue)
+
 # STAGE 2 TERMINAL
 func _on_terminal2_activated(_terminal: Node) -> void:
 	var opts: Array = [
 		["lever_D.is_active", "lever_D.is_off", "True"],
 	]
 	logic_panel.setup(
-		"# rotate memutar gear sesuai sudut yang diberikan.\n#lever_right = aktif, lever_kiri = off \ndef rotate(angle):\n    gear.angle = gear.angle + angle\n\n# move_up menaikkan block sejauh jarak yang diberikan.\ndef move_up(distance):\n    block.y = block.y - distance\n\n# while mengulang selama kondisi benar.\nwhile {BLANK_0}:\n    rotate(90)\n    if lever_C.is_active:\n        move_up(100)",
+		"# rotate memutar gear sesuai sudut yang diberikan.\n#lever_hijau = aktif, lever_merah = off \ndef rotate(angle):\n    gear.angle = gear.angle + angle\n\n# move_up menaikkan block sejauh jarak yang diberikan.\ndef move_up(distance):\n    block.y = block.y - distance\n\n# while mengulang selama kondisi benar.\nwhile {BLANK_0}:\n    rotate(90)\n    if lever_C.is_active:\n        move_up(100)",
 		opts,
 		"level_10_stage2.py",
 		"Pilih kondisi agar gear bisa dihentikan:"
@@ -212,29 +214,25 @@ func _on_terminal3_activated(_terminal: Node) -> void:
 	logic_panel.open()
 
 func _on_choice_run(choices: Array[String]) -> void:
-	# stage 3: two operator blanks (or/and/not)
+	# stage 3: operator blanks
 	if choices.size() == 2 and choices[0] in ["or", "and", "not"]:
 		_run_stage3(choices)
 		return
 
-	# stage 1: two blanks about lever_A/B
+	# stage 1: run the chosen conditions against the live lever states
 	if choices.size() >= 2:
-		code_correct = (choices[0] == "lever_A.is_active" and choices[1] == "lever_B.is_active")
-		if code_correct:
-			lever_active = true
-			_start_platforms()
-			print("[Level10] stage 1 correct — platforms moving.")
-		else:
-			print("[Level10] stage 1 wrong code")
+		stage1_cond_0 = choices[0]
+		stage1_cond_1 = choices[1]
+		stage1_code_run = true
+		_update_stage1_platforms()
 		return
 
-	# stage 2: one blank (while condition) — run literally
+	# stage 2: one while condition
 	stage2_while_condition = choices[0]
 	gear_running = false
 	await get_tree().process_frame
 	if _while_condition_true():
 		_run_gear_loop()
-	print("[Level10] stage 2 — condition: ", stage2_while_condition)
 
 func _while_condition_true() -> bool:
 	match stage2_while_condition:
@@ -244,6 +242,28 @@ func _while_condition_true() -> bool:
 		_: return false
 
 # STAGE 1 PLATFORMS
+func _eval_stage1_condition(cond: String) -> bool:
+	match cond:
+		"lever_A.is_active": return lever_a.is_right
+		"lever_A.is_off": return not lever_a.is_right
+		"lever_B.is_active": return lever_b.is_right
+		"lever_B.is_off": return not lever_b.is_right
+		_: return false   # top.at_limit etc. — not a lever state
+
+func _stage1_condition_met() -> bool:
+	return _eval_stage1_condition(stage1_cond_0) and _eval_stage1_condition(stage1_cond_1)
+
+func _update_stage1_platforms() -> void:
+	if _stage1_condition_met():
+		if not lever_active:
+			lever_active = true
+			_start_platforms()
+	else:
+		lever_active = false
+		if active_tween != null and active_tween.is_valid():
+			active_tween.kill()
+		platforms_running = false
+
 func _start_platforms() -> void:
 	if platforms_running:
 		return
@@ -273,18 +293,9 @@ func _move_cycle(going_down: bool) -> void:
 		platforms_running = false
 
 func _on_lever_changed(_is_right: bool) -> void:
-	if not code_correct:
+	if not stage1_code_run:
 		return
-	if not lever_a.is_right and not lever_b.is_right:
-		lever_active = false
-		if active_tween != null and active_tween.is_valid():
-			active_tween.kill()
-		platforms_running = false
-		print("[Level10] both levers off — platforms stop")
-	else:
-		if not lever_active:
-			lever_active = true
-			_start_platforms()
+	_update_stage1_platforms()
 
 # STAGE 2 GEAR + BLOCK
 func _run_gear_loop() -> void:
@@ -315,7 +326,6 @@ func _run_stage3(choices: Array[String]) -> void:
 	stage3_op_0 = choices[0]
 	stage3_op_1 = choices[1]
 	_start_stage3_system()
-	print("[Stage3] system running, operators: ", stage3_op_0, " ", stage3_op_1)
 
 func _start_stage3_system() -> void:
 	if stage3_running:
@@ -337,7 +347,6 @@ func _move_spike_loop(platform: AnimatableBody2D, go_right_first: bool) -> void:
 		await tween.finished
 		going_right = not going_right
 
-# the while loop: runs while the lever condition is true (based on chosen operators)
 func _check_levers_loop() -> void:
 	while stage3_running and _stage3_condition_true():
 		if not is_inside_tree():
@@ -347,13 +356,11 @@ func _check_levers_loop() -> void:
 		return
 	if not flag_moved and _all_levers_active():
 		stage3_running = false
-		# lock all levers on (stop their timers)
 		if lever_1.has_method("lock_on"): lever_1.lock_on()
 		if lever_2.has_method("lock_on"): lever_2.lock_on()
 		if lever_3.has_method("lock_on"): lever_3.lock_on()
 		_move_flag_platform()
 
-# evaluate "lever_1.is_off OP lever_2.is_off OP lever_3.is_off" with chosen operators
 func _stage3_condition_true() -> bool:
 	var off_1: bool = not lever_1.is_right
 	var off_2: bool = not lever_2.is_right
@@ -407,7 +414,6 @@ func _on_target_reached(body: Node) -> void:
 		await sensen.briefing_finished
 		UserConfig.mark_cleared(10)
 		_show_victory()
-		print("[Level10] WIN")
 
 # DEFEAT / VICTORY
 func _on_fall(body: Node) -> void:
@@ -438,7 +444,7 @@ func _show_victory() -> void:
 	victory_screen.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(victory_screen)
 	victory_screen.next_level_pressed.connect(_on_next_level)
-	victory_screen.level_selection_pressed.connect(_on_back_to_title)   # ← to title
+	victory_screen.level_selection_pressed.connect(_on_back_to_title)
 	if victory_screen.has_method("set_game_complete"):
 		victory_screen.set_game_complete()
 
@@ -489,14 +495,12 @@ func pan_to_stage2() -> void:
 	if player and player.has_method("set_auto_walk"):
 		player.set_auto_walk(false)
 		world_blocker_stage2.set_deferred("disabled", false)
-	print("[Level10] at stage 2")
 	_sensen_stage2()
 
 func pan_to_stage3() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player and player.has_method("set_auto_walk"):
 		player.set_auto_walk(true)
-	# disable blocker stage 2 (to be able to go to stage 3)
 	for child in $WorldBlocker2.get_children():
 		if child is CollisionShape2D:
 			child.set_deferred("disabled", true)
@@ -506,11 +510,9 @@ func pan_to_stage3() -> void:
 	await tween.finished
 	if player and player.has_method("set_auto_walk"):
 		player.set_auto_walk(false)
-		# enable blocker stage 3 (block path back to stage 2)
 		for child in world_blocker_stage3.get_children():
 			if child is CollisionShape2D:
 				child.set_deferred("disabled", false)
-	print("[Level10] at stage 3")
 	_sensen_stage3()
 
 # RESPAWN

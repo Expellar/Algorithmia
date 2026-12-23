@@ -13,9 +13,9 @@ const VICTORY_SCENE := preload("res://scenes/victory_screen.tscn")
 @onready var fall_zone: Area2D = $FallZone
 @onready var spike_zone: Area2D = $SpikeZone
 @onready var sensen: Control = $SensenGuide
+@onready var coords_label: Label = $UILayer/CoordsLabel   # bottom-right position display
 @export var move_time: float = 1.2
 @export var FIXED_VERTICAL := 80 # only for platform B
-
 
 var defeat_screen: CanvasLayer = null
 var victory_screen: CanvasLayer =  null
@@ -37,6 +37,13 @@ func _ready() -> void:
 		hud.set_level_name("Level 9 — Function")
 	_start_sensen_briefing()
 
+# show both platforms' positions (helps player compute distance)
+func _process(_delta: float) -> void:
+	coords_label.text = "Platform A: (%d, %d)\nPlatform B: (%d, %d)" % [
+		int(platform_a.position.x), int(platform_a.position.y),
+		int(platform_b.position.x), int(platform_b.position.y)
+	]
+
 func _start_sensen_briefing() -> void:
 	await get_tree().process_frame
 	var dialogue: Array[String] = [
@@ -45,10 +52,11 @@ func _start_sensen_briefing() -> void:
 		"Lihat kodenya: [code]def move_horizontal(distance):[/code] — kata [b]distance[/b] di dalam kurung adalah parameter.",
 		"Saat kamu memanggil [code]move_horizontal(125)[/code], angka 125 masuk sebagai [code]distance[/code], dan platform bergerak sejauh itu.",
 		"Angka [b]positif[/b] menggerakkan ke kanan atau bawah, angka [b]negatif[/b] ke kiri atau atas.",
-		"Ada dua platform, A dan B, masing-masing dengan terminalnya sendiri. Isi nilai yang tepat agar platform membentuk jalan.",
+		"Lihat posisi [b]Platform A[/b] dan [b]Platform B[/b] di pojok kanan bawah untuk membantu memperkirakan nilai yang kamu butuhkan.",
+		"Ada dua platform, masing-masing dengan terminalnya sendiri. Isi nilai yang tepat agar platform membentuk jalan.",
 		"[b]Perhatikan[/b]: tiap terminal hanya bisa dipakai [b]sekali[/b]. Pikirkan baik-baik sebelum menjalankan. Good luck!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 
 func _on_terminal_a(_terminal: Node) -> void:
 	if terminal_a_used:
@@ -71,6 +79,7 @@ func _on_terminal_b(_terminal: Node) -> void:
 	if terminal_b_used:
 		return
 	active_platform = "B"
+	# platform B: vertical first, then horizontal, then vertical (fixed)
 	var opts: Array = [
 		["70", "175", "365"],    # BLANK_0: first vertical
 		["120", "-270", "-540"],   # BLANK_1: horizontal
@@ -85,18 +94,18 @@ func _on_terminal_b(_terminal: Node) -> void:
 
 func _on_choice_run(choices: Array[String]) -> void:
 	if active_platform == "A":
+		terminal_a_used = true   # avoid player to access terminal whilst the platform is moving
 		var dx := int(choices[0])
 		var dy := int(choices[1])
-		await _move_horizontal_first(platform_a, dx, dy)
-		terminal_a_used = true
+		await _move_platform_a(platform_a, dx, dy)
 	elif active_platform == "B":
-		var dy1 := int(choices[0])   # first vertical (blank)
-		var dx := int(choices[1])    # horizontal (blank)
+		terminal_b_used = true   # avoid player to access terminal whilst the platform is moving
+		var dy1 := int(choices[0])
+		var dx := int(choices[1])
 		await _move_platform_b(platform_b, dy1, dx, FIXED_VERTICAL)
-		terminal_b_used = true
 
 # platform A: move horizontal, then vertical
-func _move_horizontal_first(platform: AnimatableBody2D, dx: int, dy: int) -> void:
+func _move_platform_a(platform: AnimatableBody2D, dx: int, dy: int) -> void:
 	var t1 := create_tween()
 	t1.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t1.tween_property(platform, "position:x", platform.position.x + dx, move_time)
@@ -106,29 +115,16 @@ func _move_horizontal_first(platform: AnimatableBody2D, dx: int, dy: int) -> voi
 	t2.tween_property(platform, "position:y", platform.position.y + dy, move_time)
 	await t2.finished
 
-func _move_vertical_first(platform: AnimatableBody2D, dx: int, dy: int) -> void:
-	var t1 := create_tween()
-	t1.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t1.tween_property(platform, "position:y", platform.position.y + dy, move_time)
-	await t1.finished
-	var t2 := create_tween()
-	t2.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t2.tween_property(platform, "position:x", platform.position.x + dx, move_time)
-	await t2.finished
-	
 # platform B: vertical → horizontal → vertical (last is fixed)
 func _move_platform_b(platform: AnimatableBody2D, dy1: int, dx: int, dy2: int) -> void:
-	# 1. vertical first
 	var t1 := create_tween()
 	t1.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t1.tween_property(platform, "position:y", platform.position.y + dy1, move_time)
 	await t1.finished
-	# 2. horizontal
 	var t2 := create_tween()
 	t2.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t2.tween_property(platform, "position:x", platform.position.x + dx, move_time)
 	await t2.finished
-	# 3. vertical again (fixed)
 	var t3 := create_tween()
 	t3.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t3.tween_property(platform, "position:y", platform.position.y + dy2, move_time)
@@ -159,7 +155,7 @@ func _show_defeat() -> void:
 
 func _show_victory() -> void:
 	get_tree().paused = true
-	hud.visible = false                   
+	hud.visible = false
 	victory_screen = VICTORY_SCENE.instantiate()
 	victory_screen.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(victory_screen)
@@ -170,7 +166,7 @@ func _on_next_level() -> void:
 	SfxManager.play("button_clicked")
 	get_tree().paused = false
 	SceneTransition.change_scene("res://scenes/levels/level_10.tscn")
-	
+
 func _on_level_selection() -> void:
 	SfxManager.play("button_clicked")
 	get_tree().paused = false
@@ -178,10 +174,10 @@ func _on_level_selection() -> void:
 
 func _on_retry() -> void:
 	SfxManager.play("button_clicked")
-	get_tree().paused = false          
+	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 func _on_menu() -> void:
 	SfxManager.play("button_clicked")
-	get_tree().paused = false          
+	get_tree().paused = false
 	SceneTransition.change_scene("res://scenes/levels.tscn")

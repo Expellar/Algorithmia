@@ -16,6 +16,7 @@ var data: Dictionary = {
 	},
 	"progress": {
 		"cleared_levels": [], #store cleared levels
+		"tutorial_seen": false,  
 	},
 	"research": {
 		"uid": "",            # unique id generated once on first run
@@ -106,12 +107,13 @@ func _apply_settings() -> void:
 	if data["video"]["fullscreen"]:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
-		# apply resolution tersimpan (hanya kalau tidak fullscreen)
+		# apply saved resolution
 		var res_index: int = data["video"]["resolution_index"]
 		if res_index >= 0 and res_index < RESOLUTIONS.size():
 			var res: Vector2i = RESOLUTIONS[res_index]
 			DisplayServer.window_set_size(res)
 			var screen_size := DisplayServer.screen_get_size()
+			@warning_ignore("integer_division")
 			DisplayServer.window_set_position((screen_size - res) / 2)
 
 # SETTINGS API
@@ -159,7 +161,9 @@ func get_uid() -> String:
 
 func get_play_time_string() -> String:
 	var total := int(data["research"]["play_seconds"])
+	@warning_ignore("integer_division")
 	var hours := total / 3600
+	@warning_ignore("integer_division")
 	var minutes := (total % 3600) / 60
 	var seconds := total % 60
 	return "%02d:%02d:%02d" % [hours, minutes, seconds]
@@ -168,7 +172,7 @@ func get_play_time_string() -> String:
 
 func mark_cleared(level: int) -> void:
 	var cleared: Array = data["progress"]["cleared_levels"]
-	# cek pakai int, hindari duplikat
+	# compared as int to avoid duplicates
 	if not _has_level(level):
 		cleared.append(level)
 		_save()
@@ -176,13 +180,20 @@ func mark_cleared(level: int) -> void:
 func is_cleared(level: int) -> bool:
 	return _has_level(level)
 
-# helper: cek level ada di array, aman dari masalah int/float JSON
+# Check if level exists in the array
 func _has_level(level: int) -> bool:
 	for item in data["progress"]["cleared_levels"]:
-		if int(item) == level:   # konversi ke int saat bandingkan
+		if int(item) == level:   # Convert to int when comparing
 			return true
 	return false
 
 func reset_progress() -> void:
 	data["progress"]["cleared_levels"] = []
+	_save()
+
+func has_seen_tutorial() -> bool:
+	return data["progress"].get("tutorial_seen", false)
+
+func mark_tutorial_seen() -> void:
+	data["progress"]["tutorial_seen"] = true
 	_save()

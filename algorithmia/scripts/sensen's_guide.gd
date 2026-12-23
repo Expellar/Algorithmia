@@ -15,7 +15,7 @@ func _ready() -> void:
 	name_label.text = "Sensen"
 	anim.play("idle")
 
-func start_briefing(dialogue_lines: Array[String]) -> void:
+func _start_briefing(dialogue_lines: Array[String]) -> void:
 	if dialogue_lines.is_empty():
 		return
 	lines = dialogue_lines

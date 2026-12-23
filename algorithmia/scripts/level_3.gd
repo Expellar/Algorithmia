@@ -13,6 +13,7 @@ const VICTORY_SCENE := preload("res://scenes/victory_screen.tscn")
 @onready var lever_a: Area2D = $LeverA
 @onready var lever_b: Area2D = $LeverB
 @onready var sensen: Control = $SensenGuide
+@onready var coords_label: Label = $UILayer/CoordsLabel   
 
 var state_a: bool = false
 var state_b: bool = false
@@ -44,12 +45,14 @@ func _start_sensen_briefing() -> void:
 		"Di level ini kamu butuh mengatur [b]dua lever[/b]. Perhatikan kata [code]and[/code] pada kodenya.",
 		"[code]and[/code] berarti [b]KEDUA[/b] kondisi harus terpenuhi bersamaan. Kalau salah satu lever salah, kode tidak akan berjalan.",
 		"Selain bergerak, platform sekarang bisa diputar memakai [code]platform.rotate()[/code] dengan memasukkan besar derajatnya.",
+		"[code]move_to()[/code] memindahkan platform ke posisi [b]y[/b] tertentu. Lihat [b]Platform Pos y[/b] di pojok kanan bawah untuk tahu posisi platform sekarang.",
+		"Nilai y yang [b]lebih kecil[/b] memindahkan platform ke atas, yang [b]lebih besar[/b] ke bawah.",
 		"Atur lever A dan lever B agar sesuai kondisi yang ditampilkan.",
 		"Lalu lengkapi kodenya agar platform [b]berputar[/b] dan [b]bergerak[/b] membentuk jembatan.",
 		"Good luck!",
 	]
-	sensen.start_briefing(dialogue)
-
+	sensen._start_briefing(dialogue)
+	
 func _on_terminal_activated(_terminal: Node) -> void:
 	var opts: Array = [
 		["platform.rotate(-90)", "platform.move_to(-500)", "platform.stay()"],
@@ -75,20 +78,17 @@ func _on_choice_run(choices: Array[String]) -> void:
 		print("[Level3] condition NOT met")
 
 func _run_action(action: String) -> void:
-	if action.begins_with("platform.rotate("):
-		var degrees := _extract_number(action)
-		await _rotate_platform(degrees)
-	elif action.begins_with("platform.move_to("):
-		var target := _extract_number(action)
-		await _move_platform(target)
-	# stay() → do nothing
-
-# extract the number inside the parentheses, e.g. "platform.rotate(-90)" -> -90
-func _extract_number(action: String) -> float:
-	var start := action.find("(") + 1
-	var end := action.find(")")
-	var num_str := action.substr(start, end - start)
-	return float(num_str)
+	match action:
+		"platform.rotate(-90)":
+			await _rotate_platform(-90)
+		"platform.rotate(90)":
+			await _rotate_platform(90)
+		"platform.move_to(-500)":
+			await _move_platform(-500)
+		"platform.move_to(500)":
+			await _move_platform(500)
+		"platform.stay()":
+			pass   # do nothing
 
 func _rotate_platform(degrees: float) -> void:
 	var tween := create_tween()
@@ -102,6 +102,10 @@ func _move_platform(target_y: float) -> void:
 	tween.tween_property(platform, "position:y", target_y, 0.5)
 	await tween.finished
 
+func _process(_delta: float) -> void:
+	# show platform position
+	coords_label.text = "Platform y: %d" % int(platform.position.y)
+	
 func _on_target_reached(body: Node) -> void:
 	if body.is_in_group("player"):
 		_show_victory()

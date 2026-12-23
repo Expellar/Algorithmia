@@ -1,17 +1,20 @@
 extends Control
 
+const TUTORIAL_SCENE := preload("res://scenes/tutorial.tscn")
+
+# main navigation buttons
 @onready var start_button: Button = $StartButton
 @onready var encyclopedia_button: Button = $EncyclopediaButton
 @onready var how_to_play_button: Button = $HowToPlayButton
 @onready var how_to_play_panel: Panel = $HowToPlayPanel
 @onready var htp_close_button: Button = $HowToPlayPanel/CloseButton
 @onready var settings_button: Button = $SettingsButton
+@onready var info_button: Button = $InfoButton
 @onready var exit_button: Button = $ExitButton
 
 
-# research UID display
+# UID display
 @onready var uid_label: Label = $UIDLabel
-@onready var info_button: Button = $InfoButton
 @onready var info_panel: Panel = $InfoPanel
 @onready var info_text: RichTextLabel = $InfoPanel/InfoText
 
@@ -23,8 +26,8 @@ func _ready() -> void:
 	info_button.pressed.connect(_toggle_info)
 	info_panel.visible = false
 	how_to_play_button.pressed.connect(_show_how_to_play)
-	htp_close_button.pressed.connect(_hide_how_to_play)
-	how_to_play_panel.visible = false
+	if not UserConfig.has_seen_tutorial():
+		_show_tutorial()
 
 func _toggle_info() -> void:
 	SfxManager.play("button_clicked")
@@ -51,11 +54,11 @@ func _on_encyclopedia_button_pressed() -> void:
 
 func _show_how_to_play() -> void:
 	SfxManager.play("button_clicked")
-	how_to_play_panel.visible = true
+	_show_tutorial()
 
-func _hide_how_to_play() -> void:
-	SfxManager.play("button_clicked")
-	how_to_play_panel.visible = false
+func _show_tutorial() -> void:
+	var tutorial := TUTORIAL_SCENE.instantiate()
+	add_child(tutorial)
 
 func _on_settings_button_pressed() -> void:
 	SfxManager.play("button_clicked")

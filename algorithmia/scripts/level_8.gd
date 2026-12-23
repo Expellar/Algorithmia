@@ -49,7 +49,7 @@ func _start_sensen_briefing() -> void:
 		"Lengkapi [code]change_tile[/code], lalu atur urutan function di [code]activate[/code] agar semuanya berjalan dengan benar.",
 		"Petunjuk kecil: [code]snowman.tile = \"spike\"[/code] sudah ada di dalam [code]change_tile[/code]. Sekarang, coba cari tahu apa yang perlu kamu lakukan. Good Luck!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 
 func _connect_spike_zones(container: Node2D) -> void:
 	for child in container.get_children():
@@ -69,11 +69,7 @@ func _on_terminal_activated(_terminal: Node) -> void:
 		["raise_gate()", "lock()", "change_tile()"],                  # BLANK_3
 	]
 	logic_panel.setup(
-		"# Function bisa memanggil function lain.\n
-		# Lengkapi isi change_tile, lalu susun urutan pemanggilan.\n\n
-		def change_tile():\n
-		    {BLANK_0}\n
-				snowman.tile = \"spike\"\n\ndef lock():\n    gate.locked = True\n\ndef raise_gate():\n    gate.up = True\n\ndef activate():\n    {BLANK_1}\n    {BLANK_2}\n    {BLANK_3}\n\nactivate()",
+		"# Function bisa memanggil function lain.\n# Lengkapi isi change_tile, lalu susun urutan pemanggilan.\n\ndef change_tile():\n{BLANK_0}\nsnowman.tile = \"spike\"\n\ndef lock():\n    gate.locked = True\n\ndef raise_gate():\n    gate.up = True\n\ndef activate():\n    {BLANK_1}\n    {BLANK_2}\n    {BLANK_3}\n\nactivate()",
 		opts,
 		"level_8_function.py",
 		"Lengkapi function dan urutannya:",
@@ -88,15 +84,15 @@ func _on_choice_run(choices: Array[String]) -> void:
 	print("[Level8] urutan: ", call_order)
 
 func _run_sequence(order: Array[String], tile_choice: String) -> void:
-	for call in order:
-		match call:
+	for func_call in order:
+		match func_call:
 			"raise_gate()":
-				gate.raise_up()     
+				gate.raise_up()
 			"lock()":
 				gate.set_locked()
 			"change_tile()":
 				_change_tile(tile_choice)
-		await get_tree().create_timer(0.3).timeout   # slight delay after every call
+		await get_tree().create_timer(0.3).timeout
 	gate.check_fall()
 
 func _change_tile(choice: String) -> void:

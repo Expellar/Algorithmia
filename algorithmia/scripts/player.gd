@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
 		
-	# auto-walk: paksa jalan kanan, abaikan input
+	# auto-walk ignore player input (cinematic scene for checkpoint)
 	if auto_walking:
 		velocity.x = SPEED
 		anim.flip_h = false

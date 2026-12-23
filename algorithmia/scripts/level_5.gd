@@ -37,7 +37,7 @@ func _start_sensen_briefing() -> void:
 		"Hati-hati — beberapa posisi [b]terlihat[/b] benar, tapi jalan tetap terhalang. Jangan tertipu.",
 		"Pikirkan baik-baik berapa putaran agar platform [b]benar-benar[/b] bisa dilewati. Good luck!",
 	]
-	sensen.start_briefing(dialogue)
+	sensen._start_briefing(dialogue)
 	
 func _on_terminal_activated(_terminal: Node) -> void:
 	var opts: Array = [
@@ -53,9 +53,8 @@ func _on_terminal_activated(_terminal: Node) -> void:
 
 func _on_choice_run(choices: Array[String]) -> void:
 	var times := int(choices[0])
-	var total := RuleEvaluator.evaluate_level5(times)
-	gear.run_loop(times)   
-	print("[Level5] ", times, " putaran → ", total, " derajat")
+	gear.run_loop(times)
+	print("[Level5] ", times, " turns ", times * 90.0, " degrees")
 
 func _on_target_reached(body: Node) -> void:
 	if body.is_in_group("player"):
